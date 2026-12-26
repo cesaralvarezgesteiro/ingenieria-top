@@ -235,6 +235,18 @@ const searchIndex = [
           <div class="text-[11px] text-slate-500">Acceso abierto siempre</div>
         </div>
       </div>
+
+      <!-- Banner visual Hero -->
+      <div class="mt-10 max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-indigo-500/10">
+        <img
+          src="/images/hero-ingenieria.jpg"
+          alt="Ilustración técnica de ingeniería: curvas matemáticas, circuitos y estructuras en modo oscuro"
+          width="1280"
+          height="720"
+          class="w-full h-56 sm:h-72 object-cover"
+          loading="eager"
+        />
+      </div>
     </div>
   </section>
 
@@ -398,13 +410,21 @@ const searchIndex = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {posts.map((post) => (
-        <a href={post.href} class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
-          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
-            <span class="text-indigo-500">{post.cat}</span>
-            <span>{post.lectura}</span>
+      {posts.map((post, idx) => (
+        <a href={post.href} class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col">
+          <img
+            src={idx === 0 ? '/images/curso-python.jpg' : idx === 1 ? '/images/blog-salidas-2026.jpg' : '/images/hero-ingenieria.jpg'}
+            alt={post.titulo}
+            loading="lazy"
+            class="w-full h-36 object-cover"
+          />
+          <div class="p-5">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span class="text-indigo-500">{post.cat}</span>
+              <span>{post.lectura}</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">{post.titulo}</h3>
           </div>
-          <h3 class="font-semibold text-base leading-snug">{post.titulo}</h3>
         </a>
       ))}
     </div>

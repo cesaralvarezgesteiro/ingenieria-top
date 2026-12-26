@@ -5,15 +5,18 @@ interface Props {
   title: string;
   description?: string;
   type?: 'website' | 'article';
+  image?: string;
 }
 
 const {
   title,
   description = 'Cursos gratis de ingeniería, exámenes resueltos paso a paso, formularios PDF y calculadoras técnicas en español.',
   type = 'website',
+  image = '/images/hero-ingenieria.jpg',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://ingenieria.top').toString();
+const ogImageURL = new URL(image, Astro.site ?? 'https://ingenieria.top').toString();
 ---
 
 <!doctype html>
@@ -34,11 +37,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://ingenier
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
