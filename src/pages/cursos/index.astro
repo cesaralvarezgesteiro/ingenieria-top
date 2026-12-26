@@ -44,20 +44,28 @@ const cursos = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {cursos.map((curso) => (
+      {cursos.map((curso, idx) => (
         <a
           href={curso.slug}
-          class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
+          class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
         >
           <div>
-            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
-              <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">{curso.nivel}</span>
-              <span>{curso.lecciones}</span>
+            <img
+              src={idx === 0 ? '/images/curso-calculo.jpg' : idx === 1 ? '/images/curso-python.jpg' : '/images/curso-resistencia.jpg'}
+              alt={curso.titulo}
+              loading="lazy"
+              class="w-full h-40 object-cover"
+            />
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+                <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">{curso.nivel}</span>
+                <span>{curso.lecciones}</span>
+              </div>
+              <h2 class="font-bold text-lg mb-2">{curso.titulo}</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">{curso.desc}</p>
             </div>
-            <h2 class="font-bold text-lg mb-2">{curso.titulo}</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">{curso.desc}</p>
           </div>
-          <div class="mt-5 text-sm font-semibold text-indigo-500">Empezar curso gratis →</div>
+          <div class="p-6 pt-5 text-sm font-semibold text-indigo-500">Empezar curso gratis →</div>
         </a>
       ))}
     </div>

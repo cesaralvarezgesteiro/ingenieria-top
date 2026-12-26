@@ -51,20 +51,28 @@ const posts = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {posts.map((post) => (
+      {posts.map((post, idx) => (
         <a
           href={post.slug}
-          class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
+          class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
         >
           <div>
-            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
-              <span class="text-indigo-500">{post.cat}</span>
-              <span>{post.lectura}</span>
+            <img
+              src={idx === 0 ? '/images/blog-salidas-2026.jpg' : idx === 1 ? '/images/curso-calculo.jpg' : idx === 2 ? '/images/curso-python.jpg' : '/images/curso-resistencia.jpg'}
+              alt={post.titulo}
+              loading="lazy"
+              class="w-full h-44 object-cover"
+            />
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+                <span class="text-indigo-500">{post.cat}</span>
+                <span>{post.lectura}</span>
+              </div>
+              <h2 class="font-bold text-lg mb-2">{post.titulo}</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">{post.resumen}</p>
             </div>
-            <h2 class="font-bold text-lg mb-2">{post.titulo}</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">{post.resumen}</p>
           </div>
-          <div class="mt-5 text-sm font-semibold text-indigo-500">Leer artículo →</div>
+          <div class="p-6 pt-5 text-sm font-semibold text-indigo-500">Leer artículo →</div>
         </a>
       ))}
     </div>
