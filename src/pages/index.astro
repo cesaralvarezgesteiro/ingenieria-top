@@ -191,8 +191,8 @@ const posts = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {examenes.map((ex) => (
-        <a href="#examenes" class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
+      {examenes.map((ex, idx) => (
+        <a href={idx === 0 ? '/examenes/tronco-comun/calculo-1-upm-2025' : '/examenes/tronco-comun'} class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
           <div>
             <div class="text-xs font-mono text-indigo-500 mb-1">{ex.tag}</div>
             <h3 class="font-semibold">{ex.titulo}</h3>
