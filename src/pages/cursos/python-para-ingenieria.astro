@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Curso Gratis: Python para Ingeniería y Cálculo Numérico — ingenieria.top"
+  description="Aprende Python aplicado a ingeniería desde cero: NumPy, matrices, gráficas con Matplotlib y resolución de ecuaciones."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <article class="lg:col-span-2 space-y-8">
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/cursos" class="hover:text-indigo-500">Cursos</a> /
+        <span class="text-indigo-500">Python para Ingeniería</span>
+      </nav>
+
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-500 text-xs font-mono">Tronco Común</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-xs font-mono">100% Gratis</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-xs font-mono">4.5 horas</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Python para Ingeniería y Cálculo Numérico
+        </h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">
+          Sustituye hojas de cálculo lentas por scripts rápidos en Python para resolver sistemas lineales, graficar funciones y analizar datos de laboratorio.
+        </p>
+      </div>
+
+      <!-- Lección 1 -->
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-xl font-bold">Módulo 1: Vectores y Matrices con NumPy</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          En ingeniería casi todo se reduce a resolver sistemas de ecuaciones $Ax = b$ (circuitos, estructuras, balances). Con <code>numpy</code> lo resuelves en 3 líneas:
+        </p>
+        <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`import numpy as np
+
+# Sistema: 3x + y = 9 | x + 2y = 8
+A = np.array([[3, 1], [1, 2]])
+b = np.array([9, 8])
+
+x = np.linalg.solve(A, b)
+print("Solución:", x)  # [2. 3.]`}</code></pre>
+      </section>
+
+      <!-- Lección 2 -->
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-xl font-bold">Módulo 2: Gráficas Técnicas con Matplotlib</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Para tus prácticas de laboratorio o el TFG, genera gráficas limpias listas para exportar en alta resolución:
+        </p>
+        <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 2 * np.pi, 200)
+v = 230 * np.sin(t)
+
+plt.plot(t, v, label="V(t) = 230·sin(t)")
+plt.xlabel("Tiempo (rad)")
+plt.ylabel("Tensión (V)")
+plt.grid(True)
+plt.legend()
+plt.show()`}</code></pre>
+      </section>
+
+      <!-- Ejercicio Práctico -->
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-xl font-bold">Ejercicio Práctico: Ley de Ohm en Mallas</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Usa <code>np.linalg.solve</code> para calcular las corrientes de malla $I_1$ e $I_2$ de un circuito con matriz de resistencias $R = [[10, -4], [-4, 12]]$ y tensiones $V = [12, 0]$.
+        </p>
+      </section>
+    </article>
+
+    <!-- Sidebar -->
+    <aside class="space-y-6">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 class="font-bold text-sm uppercase tracking-wider text-slate-400">Temario del Curso</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li class="text-indigo-500 font-medium">1. Vectores y Matrices con NumPy</li>
+          <li>2. Gráficas Técnicas con Matplotlib</li>
+          <li>3. Derivación e Integración Numérica</li>
+          <li>4. Ajuste de Curvas (Mínimos Cuadrados)</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Layout>

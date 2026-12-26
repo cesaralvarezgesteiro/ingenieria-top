@@ -213,12 +213,12 @@ const posts = [
         <h2 class="text-2xl font-bold tracking-tight">Cursos gratis destacados</h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Rutas prácticas para dominar las asignaturas filtro</p>
       </div>
-      <a href="#cursos" class="text-sm font-semibold text-indigo-500 hover:underline">Ver catálogo →</a>
+      <a href="/cursos" class="text-sm font-semibold text-indigo-500 hover:underline">Ver catálogo →</a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {cursos.map((curso) => (
-        <a href="#cursos" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+      {cursos.map((curso, idx) => (
+        <a href={idx === 1 ? '/cursos/python-para-ingenieria' : '/cursos'} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
               <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">{curso.nivel}</span>
