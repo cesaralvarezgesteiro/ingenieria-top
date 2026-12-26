@@ -1,11 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const asignaturas = [
-  { nombre: 'Análisis de Estructuras', desc: 'Estructuras isostáticas e hiperestáticas, método matricial.', examenes: 15 },
-  { nombre: 'Hormigón Armado', desc: 'Cálculo de secciones, flexión, cortante y armado.', examenes: 12 },
-  { nombre: 'Hidráulica e Hidrología', desc: 'Canales abiertos, redes de tuberías y avenidas.', examenes: 10 },
-  { nombre: 'Geotecnia y Cimientos', desc: 'Empujes de tierras, zapatas y estabilidad de taludes.', examenes: 8 },
+  { nombre: 'Análisis de Estructuras', desc: 'Estructuras isostáticas e hiperestáticas, método matricial.', examenes: 15, href: '/cursos/resistencia-de-materiales' },
+  { nombre: 'Hormigón Armado', desc: 'Cálculo de secciones, flexión, cortante y armado.', examenes: 12, href: '/cursos/resistencia-de-materiales' },
+  { nombre: 'Hidráulica e Hidrología', desc: 'Canales abiertos, redes de tuberías y avenidas.', examenes: 10, href: '/herramientas' },
+  { nombre: 'Geotecnia y Cimientos', desc: 'Empujes de tierras, zapatas y estabilidad de taludes.', examenes: 8, href: '/blog/autocad-vs-solidworks-vs-fusion360' },
 ];
 ---
 
@@ -25,7 +26,7 @@ const asignaturas = [
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
       {asignaturas.map((asig) => (
-        <a href="/cursos/resistencia-de-materiales" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 transition">
+        <a href={asig.href} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
             <span class="text-xs font-mono px-2.5 py-1 rounded bg-rose-500/10 text-rose-400">{asig.examenes} exámenes</span>
@@ -34,5 +35,21 @@ const asignaturas = [
         </a>
       ))}
     </div>
+
+    <CategorySeoBlock
+      categoryName="Ingeniería Civil"
+      categoryPath="/examenes/civil"
+      seoTitle="Base estructural y software imprescindible"
+      seoText="Para avanzar con seguridad en Hormigón Armado y Estructuras necesitas dominar primero equilibrio, diagramas de momentos flectores y la fórmula de Navier."
+      relatedLinks={[
+        { label: 'Resistencia de Materiales', href: '/cursos/resistencia-de-materiales' },
+        { label: 'AutoCAD vs SolidWorks', href: '/blog/autocad-vs-solidworks-vs-fusion360' },
+        { label: 'Formularios PDF', href: '/formularios' },
+      ]}
+      faqs={[
+        { q: '¿Qué software CAD se usa más en Ingeniería Civil?', a: 'AutoCAD sigue siendo el estándar para planos 2D y documentación de obra, junto con herramientas BIM como Revit.' },
+        { q: '¿Por dónde empezar con estructuras?', a: 'Comienza por el curso de Resistencia de Materiales: tensión normal, ley de Hooke y flexión pura.' },
+      ]}
+    />
   </section>
 </Layout>

@@ -1,11 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const asignaturas = [
-  { nombre: 'Balances de Materia y Energía', desc: 'Sistemas con y sin reacción química, recirculación.', examenes: 12 },
-  { nombre: 'Cinética Química y Reactores', desc: 'Reactores ideales CSTR, PFR y discontinuos.', examenes: 10 },
-  { nombre: 'Operaciones de Separación', desc: 'Destilación, absorción y extracción líquido-líquido.', examenes: 7 },
-  { nombre: 'Ciencia de Materiales', desc: 'Diagramas de fases, aceros y propiedades mecánicas.', examenes: 6 },
+  { nombre: 'Balances de Materia y Energía', desc: 'Sistemas con y sin reacción química, recirculación.', examenes: 12, href: '/examenes/industrial-mecanica/termodinamica-upc-2024' },
+  { nombre: 'Cinética Química y Reactores', desc: 'Reactores ideales CSTR, PFR y discontinuos.', examenes: 10, href: '/examenes/industrial-mecanica/termodinamica-upc-2024' },
+  { nombre: 'Operaciones de Separación', desc: 'Destilación, absorción y extracción líquido-líquido.', examenes: 7, href: '/formularios' },
+  { nombre: 'Ciencia de Materiales', desc: 'Diagramas de fases, aceros y propiedades mecánicas.', examenes: 6, href: '/cursos/resistencia-de-materiales' },
 ];
 ---
 
@@ -25,7 +26,7 @@ const asignaturas = [
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
       {asignaturas.map((asig) => (
-        <a href="/examenes/industrial-mecanica/termodinamica-upc-2024" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition">
+        <a href={asig.href} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
             <span class="text-xs font-mono px-2.5 py-1 rounded bg-purple-500/10 text-purple-400">{asig.examenes} exámenes</span>
@@ -34,5 +35,21 @@ const asignaturas = [
         </a>
       ))}
     </div>
+
+    <CategorySeoBlock
+      categoryName="Química y Materiales"
+      categoryPath="/examenes/quimica-materiales"
+      seoTitle="Apoyo rápido en termodinámica y materiales"
+      seoText="El dominio de los balances de energía, los gases ideales y las propiedades mecánicas básicas es esencial tanto en Ingeniería Química como en Ciencia de Materiales."
+      relatedLinks={[
+        { label: 'Examen Termodinámica', href: '/examenes/industrial-mecanica/termodinamica-upc-2024' },
+        { label: 'Conversor de Presión', href: '/herramientas' },
+        { label: 'Formularios PDF', href: '/formularios' },
+      ]}
+      faqs={[
+        { q: '¿Qué herramientas facilitan los balances de energía?', a: 'Usa el conversor de presión para evitar fallos entre bar, atm y Pa, y Python (NumPy) para resolver sistemas de ecuaciones en recirculaciones.' },
+        { q: '¿Qué salidas tiene Ingeniería Química?', a: 'Es una de las ramas mejor valoradas en farmacéutica, energía, polímeros y procesos industriales.' },
+      ]}
+    />
   </section>
 </Layout>

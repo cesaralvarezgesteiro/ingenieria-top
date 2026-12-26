@@ -1,11 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const asignaturas = [
-  { nombre: 'Estructuras de Datos', desc: 'Árboles, grafos, pilas, colas y complejidad algorítmica.', examenes: 24 },
-  { nombre: 'Algoritmos', desc: 'Programación dinámica, divide y vencerás, backtracking.', examenes: 19 },
-  { nombre: 'Bases de Datos', desc: 'Modelo relacional, SQL, normalización y transacciones.', examenes: 22 },
-  { nombre: 'Redes y Sistemas Operativos', desc: 'TCP/IP, enrutamiento, procesos, hilos y concurrencia.', examenes: 20 },
+  { nombre: 'Estructuras de Datos', desc: 'Árboles, grafos, pilas, colas y complejidad algorítmica.', examenes: 24, href: '/examenes/informatica/estructuras-datos-2025' },
+  { nombre: 'Algoritmos', desc: 'Programación dinámica, divide y vencerás, backtracking.', examenes: 19, href: '/examenes/informatica/estructuras-datos-2025' },
+  { nombre: 'Bases de Datos', desc: 'Modelo relacional, SQL, normalización y transacciones.', examenes: 22, href: '/cursos/python-para-ingenieria' },
+  { nombre: 'Redes y Sistemas Operativos', desc: 'TCP/IP, enrutamiento, procesos, hilos y concurrencia.', examenes: 20, href: '/cursos/python-para-ingenieria' },
 ];
 ---
 
@@ -24,8 +25,8 @@ const asignaturas = [
       <p class="text-slate-600 dark:text-slate-400">Parciales y finales reales explicados paso a paso con código y pseudocódigo.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {asignaturas.map((asig, idx) => (
-        <a href={idx === 0 ? '/examenes/informatica/estructuras-datos-2025' : '/cursos/python-para-ingenieria'} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition">
+      {asignaturas.map((asig) => (
+        <a href={asig.href} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
             <span class="text-xs font-mono px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400">{asig.examenes} exámenes</span>
@@ -34,5 +35,21 @@ const asignaturas = [
         </a>
       ))}
     </div>
+
+    <CategorySeoBlock
+      categoryName="Ingeniería Informática"
+      categoryPath="/examenes/informatica"
+      seoTitle="Recursos clave para aprobar programación y algoritmos"
+      seoText="En Informática, dominar la complejidad Big-O y las estructuras de datos clásicas (árboles, grafos, tablas hash) te sirve tanto para aprobar parciales como para superar entrevistas técnicas."
+      relatedLinks={[
+        { label: 'Curso de Python', href: '/cursos/python-para-ingenieria' },
+        { label: 'MATLAB vs Python', href: '/blog/matlab-vs-python-ingenieria' },
+        { label: 'Salidas 2026', href: '/blog/especialidades-ingenieria-mejor-pagadas-2026' },
+      ]}
+      faqs={[
+        { q: '¿Qué lenguaje recomiendan para practicar algoritmos?', a: 'Python es ideal para entender la lógica rápido; C/C++ o Java ayudan si tu universidad evalúa punteros y gestión de memoria.' },
+        { q: '¿Incluyen análisis de complejidad?', a: 'Sí, los exámenes resueltos detallan la complejidad temporal y espacial en notación Big-O.' },
+      ]}
+    />
   </section>
 </Layout>

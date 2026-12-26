@@ -1,27 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const asignaturas = [
-  {
-    nombre: 'Cálculo I',
-    desc: 'Límites, derivadas, integrales y series de Taylor.',
-    examenes: 38,
-  },
-  {
-    nombre: 'Álgebra Lineal',
-    desc: 'Matrices, determinantes, espacios vectoriales y diagonalización.',
-    examenes: 29,
-  },
-  {
-    nombre: 'Física Mecánica',
-    desc: 'Cinemática, dinámica, trabajo, energía y sólido rígido.',
-    examenes: 31,
-  },
-  {
-    nombre: 'Estadística y Probabilidad',
-    desc: 'Variables aleatorias, distribuciones, contrastes e intervalos.',
-    examenes: 22,
-  },
+  { nombre: 'Cálculo I', desc: 'Límites, derivadas, integrales y series de Taylor.', examenes: 38, href: '/examenes/tronco-comun/calculo-1-upm-2025' },
+  { nombre: 'Álgebra Lineal', desc: 'Matrices, determinantes, espacios vectoriales y diagonalización.', examenes: 29, href: '/cursos/calculo-diferencial-integral' },
+  { nombre: 'Física Mecánica', desc: 'Cinemática, dinámica, trabajo, energía y sólido rígido.', examenes: 31, href: '/cursos/resistencia-de-materiales' },
+  { nombre: 'Estadística y Probabilidad', desc: 'Variables aleatorias, distribuciones, contrastes e intervalos.', examenes: 22, href: '/cursos/python-para-ingenieria' },
 ];
 ---
 
@@ -37,26 +22,38 @@ const asignaturas = [
     </nav>
 
     <div class="max-w-3xl mb-10">
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-        Exámenes Resueltos de Tronco Común
-      </h1>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Exámenes Resueltos de Tronco Común</h1>
       <p class="text-slate-600 dark:text-slate-400">
         Selecciona tu asignatura para ver parciales y finales reales explicados paso a paso con fórmulas.
       </p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {asignaturas.map((asig, idx) => (
-        <a href={idx === 0 ? '/examenes/tronco-comun/calculo-1-upm-2025' : '/cursos/calculo-diferencial-integral'} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
+      {asignaturas.map((asig) => (
+        <a href={asig.href} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400">
-              {asig.examenes} exámenes
-            </span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400">{asig.examenes} exámenes</span>
           </div>
           <p class="text-sm text-slate-500 dark:text-slate-400">{asig.desc}</p>
         </a>
       ))}
     </div>
+
+    <CategorySeoBlock
+      categoryName="Tronco Común"
+      categoryPath="/examenes/tronco-comun"
+      seoTitle="Cómo dominar las asignaturas filtro de 1.º y 2.º"
+      seoText="Cálculo I, Álgebra Lineal y Física Mecánica son la base de cualquier ingeniería. Practicar con exámenes cronometrados y tener un formulario resumido a mano es la forma más rápida de aprobar a la primera."
+      relatedLinks={[
+        { label: 'Curso de Cálculo', href: '/cursos/calculo-diferencial-integral' },
+        { label: 'Formularios PDF', href: '/formularios' },
+        { label: 'Plan de 7 días', href: '/blog/preparar-examen-calculo-7-dias' },
+      ]}
+      faqs={[
+        { q: '¿Qué asignatura conviene priorizar en 1.º de ingeniería?', a: 'Cálculo I y Álgebra Lineal suelen abrir paso a Física, Circuitos y Ecuaciones Diferenciales; dominarlas primero facilita el resto de la carrera.' },
+        { q: '¿Cómo usar estos exámenes resueltos?', a: 'Intenta resolver cada apartado en papel durante 15–20 minutos antes de desplegar la solución paso a paso.' },
+      ]}
+    />
   </section>
 </Layout>

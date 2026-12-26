@@ -1,0 +1,76 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface LinkItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  categoryName: string;
+  categoryPath: string;
+  seoTitle: string;
+  seoText: string;
+  faqs: FaqItem[];
+  relatedLinks: LinkItem[];
+}
+
+const { categoryName, categoryPath, seoTitle, seoText, faqs, relatedLinks } = Astro.props;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://ingenieria.top/' },
+    { '@type': 'ListItem', position: 2, name: 'Exámenes', item: 'https://ingenieria.top/#examenes' },
+    { '@type': 'ListItem', position: 3, name: categoryName, item: `https://ingenieria.top${categoryPath}` },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<section class="mt-14 space-y-10 border-t border-slate-200 dark:border-slate-800 pt-10">
+  <!-- Enlaces cruzados a curso / formulario / herramienta -->
+  <div class="p-6 rounded-2xl bg-indigo-500/5 border border-indigo-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-lg font-bold">{seoTitle}</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">{seoText}</p>
+    </div>
+    <div class="flex flex-wrap gap-2 shrink-0">
+      {relatedLinks.map((link) => (
+        <a
+          href={link.href}
+          class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 text-xs font-semibold transition"
+        >
+          {link.label} →
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- FAQs de la categoría -->
+  <div class="space-y-3 max-w-3xl">
+    <h2 class="text-xl font-bold">Preguntas frecuentes sobre {categoryName}</h2>
+    {faqs.map((faq) => (
+      <details class="p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        <summary class="font-semibold text-sm cursor-pointer">{faq.q}</summary>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">{faq.a}</p>
+      </details>
+    ))}
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
