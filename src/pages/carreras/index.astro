@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const ingenierias = [
+  { nombre: 'Ingeniería Informática', href: '/examenes/informatica', tag: 'Software y Datos', desc: 'Algoritmos, estructuras de datos, bases de datos, IA y sistemas.' },
+  { nombre: 'Ingeniería Industrial', href: '/examenes/industrial-mecanica', tag: 'Polivalente', desc: 'Termodinámica, organización, electricidad, mecánica y gestión.' },
+  { nombre: 'Ingeniería Mecánica', href: '/examenes/industrial-mecanica', tag: 'Diseño y Energía', desc: 'Resistencia de materiales, fluidos, máquinas y fabricación.' },
+  { nombre: 'Ingeniería Eléctrica', href: '/examenes/electrica-electronica', tag: 'Potencia', desc: 'Circuitos, máquinas eléctricas, alta tensión y redes.' },
+  { nombre: 'Ingeniería Electrónica', href: '/examenes/electrica-electronica', tag: 'Hardware', desc: 'Electrónica analógica/digital, microcontroladores y control.' },
+  { nombre: 'Ingeniería de Telecomunicaciones', href: '/examenes/telecomunicaciones', tag: 'Comunicaciones', desc: 'Señales y sistemas, redes, antenas, RF y tratamiento digital.' },
+  { nombre: 'Ingeniería Civil', href: '/examenes/civil', tag: 'Infraestructuras', desc: 'Estructuras, hormigón armado, hidráulica, geotecnia y obras.' },
+  { nombre: 'Ingeniería Química', href: '/examenes/quimica-materiales', tag: 'Procesos', desc: 'Balances de materia, reactores, termodinámica y separación.' },
+  { nombre: 'Ingeniería Aeroespacial', href: '/examenes/industrial-mecanica', tag: 'Aeronáutica', desc: 'Aerodinámica, propulsión, mecánica de vuelo y estructuras.' },
+  { nombre: 'Ingeniería Biomédica', href: '/examenes/electrica-electronica', tag: 'Salud y Tech', desc: 'Bioinstrumentación, señales biomédicas, biomecánica e imagen.' },
+  { nombre: 'Ingeniería de la Energía', href: '/examenes/industrial-mecanica', tag: 'Renovables', desc: 'Solar, eólica, redes inteligentes, termotecnia y eficiencia.' },
+  { nombre: 'Ingeniería de Organización', href: '/examenes/tronco-comun', tag: 'Gestión', desc: 'Investigación operativa, logística, estadística y producción.' },
+];
+---
+
+<Layout
+  title="Todas las Carreras de Ingeniería — ingenieria.top"
+  description="Directorio completo de todas las ramas de ingeniería: asignaturas clave, salidas profesionales y exámenes resueltos."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <span class="text-indigo-500">Todas las Ingenierías</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Todas las Ingenierías</h1>
+      <p class="text-slate-600 dark:text-slate-400">
+        Explora las 12 principales ramas de ingeniería, sus asignaturas troncales y accede directo a sus exámenes y cursos.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {ingenierias.map((ing) => (
+        <a
+          href={ing.href}
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
+        >
+          <div>
+            <span class="text-xs font-mono text-indigo-500 bg-indigo-500/10 px-2.5 py-0.5 rounded">{ing.tag}</span>
+            <h2 class="text-lg font-bold mt-3 mb-1.5">{ing.nombre}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{ing.desc}</p>
+          </div>
+          <div class="mt-4 text-xs font-semibold text-indigo-500">Ver exámenes y recursos →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
