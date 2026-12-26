@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { universidades } from '../../data/universidades';
+
+const espana = universidades.filter((u) => u.pais === 'España');
+const latam = universidades.filter((u) => u.pais === 'Latinoamérica');
+---
+
+<Layout
+  title="Universidades y Escuelas Técnicas — ingenieria.top"
+  description="Exámenes resueltos, cursos gratis y recursos organizados por universidad y escuela técnica en España y Latinoamérica."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <span class="text-indigo-500">Universidades</span>
+    </nav>
+
+    <div class="max-w-3xl mb-12">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+        Exámenes y Recursos por Universidad
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400">
+        Elige tu escuela técnica para acceder directo a las asignaturas filtro, ejercicios resueltos paso a paso y formularios.
+      </p>
+    </div>
+
+    <!-- España -->
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">🇪🇸 España</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a
+          href="/universidades/uvigo-teleco"
+          class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-sky-500/40 hover:border-sky-500 transition"
+        >
+          <div class="text-xs font-mono text-sky-500 font-semibold mb-1">UVIGO · VIGO</div>
+          <h3 class="font-bold text-lg">EET UVigo (Teleco)</h3>
+          <p class="text-xs text-slate-500 mt-1">Escola de Enxeñaría de Telecomunicación</p>
+        </a>
+
+        {espana.map((u) => (
+          <a
+            href={`/universidades/${u.slug}`}
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition"
+          >
+            <div class="text-xs font-mono text-indigo-500 font-semibold mb-1">{u.siglas} · {u.ciudad}</div>
+            <h3 class="font-bold text-lg">{u.nombre}</h3>
+            <p class="text-xs text-slate-500 mt-1">{u.escuela}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Latinoamérica -->
+    <div>
+      <h2 class="text-2xl font-bold mb-5">🌎 Latinoamérica</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {latam.map((u) => (
+          <a
+            href={`/universidades/${u.slug}`}
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition"
+          >
+            <div class="text-xs font-mono text-emerald-500 font-semibold mb-1">{u.siglas} · {u.ciudad}</div>
+            <h3 class="font-bold text-lg">{u.nombre}</h3>
+            <p class="text-xs text-slate-500 mt-1">{u.escuela}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

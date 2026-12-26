@@ -171,6 +171,21 @@ const searchIndex = [
   { titulo: 'Rama: Ingeniería Civil', tipo: 'Rama', url: '/examenes/civil', kw: 'civil estructuras hormigon hidraulica geotecnia' },
   { titulo: 'Rama: Química y Materiales', tipo: 'Rama', url: '/examenes/quimica-materiales', kw: 'quimica materiales balances cinetica reactores' },
   { titulo: 'UVigo Teleco (EET) — Recursos por curso', tipo: 'Escuela', url: '/universidades/uvigo-teleco', kw: 'uvigo vigo eet escola enxeñaria telecomunicacion teleco' },
+  { titulo: 'Universidades y Escuelas Técnicas (15 hubs)', tipo: 'Directorio', url: '/universidades', kw: 'universidades escuelas tecnicas espana latam' },
+  { titulo: 'UPM — Universidad Politécnica de Madrid', tipo: 'Escuela', url: '/universidades/upm', kw: 'upm madrid politecnica etsii etsit etsiinf' },
+  { titulo: 'UPC — Universitat Politècnica de Catalunya', tipo: 'Escuela', url: '/universidades/upc', kw: 'upc barcelona catalunya etseib fib etsetb' },
+  { titulo: 'UPV — Universitat Politècnica de València', tipo: 'Escuela', url: '/universidades/upv', kw: 'upv valencia politecnica etsit etsii etsinf' },
+  { titulo: 'UC3M — Universidad Carlos III de Madrid', tipo: 'Escuela', url: '/universidades/uc3m', kw: 'uc3m carlos iii leganes eps madrid' },
+  { titulo: 'US — Universidad de Sevilla (ETSI)', tipo: 'Escuela', url: '/universidades/us-sevilla', kw: 'us sevilla etsi' },
+  { titulo: 'UMA — Universidad de Málaga', tipo: 'Escuela', url: '/universidades/uma-malaga', kw: 'uma malaga etsit etsii' },
+  { titulo: 'UGR — Universidad de Granada (ETSIIT)', tipo: 'Escuela', url: '/universidades/ugr-granada', kw: 'ugr granada etsiit caminos' },
+  { titulo: 'UZ — Universidad de Zaragoza (EINA)', tipo: 'Escuela', url: '/universidades/uz-zaragoza', kw: 'uz zaragoza unizar eina' },
+  { titulo: 'UNAM — Facultad de Ingeniería (México)', tipo: 'Escuela', url: '/universidades/unam', kw: 'unam mexico fi cu fes' },
+  { titulo: 'IPN — Instituto Politécnico Nacional', tipo: 'Escuela', url: '/universidades/ipn', kw: 'ipn poli mexico esime escom esia esiqie' },
+  { titulo: 'UBA — FIUBA y CBC (Argentina)', tipo: 'Escuela', url: '/universidades/uba', kw: 'uba buenos aires fiuba cbc argentina' },
+  { titulo: 'UTN — Universidad Tecnológica Nacional', tipo: 'Escuela', url: '/universidades/utn', kw: 'utn argentina frba frc regionales' },
+  { titulo: 'PUC — Ingeniería UC (Chile)', tipo: 'Escuela', url: '/universidades/puc', kw: 'puc uc chile santiago' },
+  { titulo: 'UNI — Universidad Nacional de Ingeniería (Perú)', tipo: 'Escuela', url: '/universidades/uni', kw: 'uni peru lima fiee fim fic fiis' },
 ];
 ---
 
@@ -366,12 +381,14 @@ const searchIndex = [
     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
       <span class="text-xs font-mono uppercase tracking-wider text-slate-500">Exámenes frecuentes por escuela:</span>
       <div class="flex flex-wrap gap-2 text-xs font-mono">
-        <a href="/examenes/tronco-comun/calculo-1-upm-2025" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UPM</a>
-        <a href="/examenes/industrial-mecanica/termodinamica-upc-2024" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UPC</a>
-        <a href="/examenes/electrica-electronica/circuitos-uc3m-2024" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UC3M</a>
-        <a href="/examenes/informatica/estructuras-datos-2025" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">Informática</a>
-        <a href="/examenes/telecomunicaciones/senales-sistemas-2025" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">Teleco</a>
-        <a href="/universidades/uvigo-teleco" class="px-3 py-1 rounded-lg bg-sky-500/10 text-sky-500 hover:bg-sky-500/20 font-semibold transition">UVigo Teleco (EET)</a>
+        <a href="/universidades/upm" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UPM</a>
+        <a href="/universidades/upc" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UPC</a>
+        <a href="/universidades/upv" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UPV</a>
+        <a href="/universidades/uc3m" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UC3M</a>
+        <a href="/universidades/unam" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UNAM</a>
+        <a href="/universidades/uba" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition">UBA</a>
+        <a href="/universidades/uvigo-teleco" class="px-3 py-1 rounded-lg bg-sky-500/10 text-sky-500 hover:bg-sky-500/20 font-semibold transition">UVigo Teleco</a>
+        <a href="/universidades" class="px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500/20 font-semibold transition">Ver las 15 →</a>
       </div>
     </div>
   </section>
