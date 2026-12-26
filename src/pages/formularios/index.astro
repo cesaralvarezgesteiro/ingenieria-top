@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Formularios y Chuletas de Ingeniería PDF — ingenieria.top"
+  description="Formularios resumidos de Cálculo, Derivadas, Integrales, Transformadas de Laplace y Termodinámica listos para imprimir en PDF."
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <span class="text-indigo-500">Formularios</span>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Formularios y Chuletas</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+          Resúmenes esenciales listos para consultar o guardar como PDF desde tu navegador.
+        </p>
+      </div>
+      <button
+        onclick="window.print()"
+        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition shrink-0"
+      >
+        🖨️ Imprimir / Guardar PDF
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-lg font-bold text-indigo-500">Derivadas e Integrales Clave</h2>
+        <div class="text-sm space-y-2" is:raw>
+          <p>$(e^u)' = u' e^u \qquad (\ln u)' = \frac{u'}{u}$</p>
+          <p>$\int x^n dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$</p>
+          <p>$\int u \, dv = u v - \int v \, du$</p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-lg font-bold text-amber-500">Termodinámica Básica</h2>
+        <div class="text-sm space-y-2" is:raw>
+          <p>Gas ideal: $P \cdot V = n \cdot R \cdot T$</p>
+          <p>Primer principio: $\Delta U = Q - W$</p>
+          <p>Rendimiento Carnot: $\eta = 1 - \frac{T_F}{T_C}$</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
