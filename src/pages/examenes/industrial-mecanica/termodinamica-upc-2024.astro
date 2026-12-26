@@ -1,0 +1,112 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Parcial 1 Termodinámica Resuelto (UPC 2024) — ingenieria.top"
+  description="Examen parcial de Termodinámica (UPC 2024) resuelto paso a paso: Primer Principio, gases ideales y ciclo de Carnot."
+  type="article"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <article class="lg:col-span-2 space-y-8" is:raw>
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/examenes/industrial-mecanica" class="hover:text-indigo-500">Industrial y Mecánica</a> /
+        <span class="text-amber-500">Termodinámica (UPC 2024)</span>
+      </nav>
+
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-500 text-xs font-mono">Termodinámica</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-xs font-mono">UPC · 2024</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-xs font-mono">Parcial Resuelto</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Parcial 1 de Termodinámica — Primer Principio y Ciclos
+        </h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">
+          Problemas resueltos paso a paso sobre sistemas cerrados, expansión isotérmica y rendimiento térmico.
+        </p>
+      </div>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold">Problema 1 (5 puntos)</h2>
+          <span class="text-xs font-mono text-slate-400">Primer Principio</span>
+        </div>
+        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+          Un mol de gas ideal ($R = 8{,}314\ \text{J/(mol}\cdot\text{K)}$) se expande isotérmicamente a $T = 300\ \text{K}$ desde un volumen $V_1 = 2\ \text{L}$ hasta $V_2 = 6\ \text{L}$. Calcula el trabajo realizado $W$ y el calor intercambiado $Q$.
+        </p>
+
+        <details class="group pt-2" open>
+          <summary class="cursor-pointer select-none inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400">
+            <span>Ver solución paso a paso</span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <p><strong>Paso 1:</strong> En un proceso isotérmico de gas ideal, la variación de energía interna es nula: $\Delta U = 0$.</p>
+            <p><strong>Paso 2:</strong> Calculamos el trabajo de expansión isotérmica:</p>
+            <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto">
+              $$W = n R T \ln\left(\frac{V_2}{V_1}\right) = 1 \cdot 8{,}314 \cdot 300 \cdot \ln(3) \approx 2740{,}1\ \text{J}$$
+            </div>
+            <p><strong>Paso 3:</strong> Aplicando el Primer Principio ($\Delta U = Q - W$):</p>
+            <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto">
+              $$Q = W \approx 2{,}74\ \text{kJ}$$
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold">Problema 2 (5 puntos)</h2>
+          <span class="text-xs font-mono text-slate-400">Ciclo de Carnot</span>
+        </div>
+        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+          Una máquina térmica de Carnot opera entre un foco caliente a $T_C = 600\ \text{K}$ y un foco frío a $T_F = 300\ \text{K}$. Si absorbe $Q_C = 1000\ \text{J}$, calcula su rendimiento $\eta$ y el trabajo neto producido.
+        </p>
+
+        <details class="group pt-2">
+          <summary class="cursor-pointer select-none inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400">
+            <span>Ver solución paso a paso</span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto">
+              $$\eta = 1 - \frac{T_F}{T_C} = 1 - \frac{300}{600} = 0{,}5 \quad (50\%)$$
+            </div>
+            <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto">
+              $$W = \eta \cdot Q_C = 0{,}5 \cdot 1000 = 500\ \text{J}$$
+            </div>
+          </div>
+        </details>
+      </section>
+    </article>
+
+    <aside class="space-y-6">
+      <div class="p-6 rounded-2xl bg-amber-600 text-white space-y-3">
+        <h3 class="font-bold text-lg">📄 Formulario de Termodinámica</h3>
+        <p class="text-sm text-amber-50">
+          Repasa gas ideal, primer principio y rendimiento de Carnot antes de tu examen.
+        </p>
+        <a href="/formularios" class="block text-center w-full py-2.5 rounded-xl bg-white text-amber-700 font-semibold text-sm hover:bg-amber-50 transition">
+          Ver Formularios
+        </a>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h3 class="font-bold text-sm uppercase tracking-wider text-slate-400">Otros exámenes</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/examenes/tronco-comun/calculo-1-upm-2025" class="hover:text-indigo-500 transition">• Cálculo I — UPM 2025</a></li>
+          <li><a href="/examenes/electrica-electronica/circuitos-uc3m-2024" class="hover:text-indigo-500 transition">• Circuitos — UC3M 2024</a></li>
+          <li><a href="/herramientas" class="hover:text-indigo-500 transition">• Conversor de Presión</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Layout>

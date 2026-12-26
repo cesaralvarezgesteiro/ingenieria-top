@@ -3,35 +3,32 @@ import Layout from '../../layouts/Layout.astro';
 
 const cursos = [
   {
+    slug: '/cursos/calculo-diferencial-integral',
+    nivel: '1.º Año',
+    titulo: 'Cálculo Diferencial e Integral desde Cero',
+    lecciones: '18 lecciones · 6h',
+    desc: 'Límites, derivadas, integrales y series con ejercicios de examen.',
+  },
+  {
     slug: '/cursos/python-para-ingenieria',
     nivel: 'Tronco Común',
     titulo: 'Python para Ingeniería y Cálculo Numérico',
     lecciones: '14 lecciones · 4.5h',
     desc: 'Domina variables, bucles, NumPy, Matplotlib y resolución de ecuaciones sin perder tiempo.',
-    disponible: true,
   },
   {
-    slug: '#proximamente',
-    nivel: '1.º Año',
-    titulo: 'Cálculo Diferencial e Integral desde Cero',
-    lecciones: '18 lecciones · 6h',
-    desc: 'Límites, derivadas, integrales y series con ejercicios de examen.',
-    disponible: false,
-  },
-  {
-    slug: '#proximamente',
+    slug: '/cursos/resistencia-de-materiales',
     nivel: '2.º Año',
     titulo: 'Resistencia de Materiales y Estructuras',
     lecciones: '16 lecciones · 5h',
     desc: 'Diagramas de esfuerzos, flexión, torsión y vigas hiperestáticas.',
-    disponible: false,
   },
 ];
 ---
 
 <Layout
   title="Cursos Gratis de Ingeniería — ingenieria.top"
-  description="Catálogo de cursos gratis para estudiantes de ingeniería: Python, Cálculo, Álgebra, Termodinámica y más."
+  description="Catálogo de cursos gratis para estudiantes de ingeniería: Python, Cálculo Diferencial e Integral, y Resistencia de Materiales."
 >
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
     <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
@@ -60,9 +57,7 @@ const cursos = [
             <h2 class="font-bold text-lg mb-2">{curso.titulo}</h2>
             <p class="text-sm text-slate-500 dark:text-slate-400">{curso.desc}</p>
           </div>
-          <div class="mt-5 text-sm font-semibold text-indigo-500">
-            {curso.disponible ? 'Empezar curso gratis →' : 'Próximamente'}
-          </div>
+          <div class="mt-5 text-sm font-semibold text-indigo-500">Empezar curso gratis →</div>
         </a>
       ))}
     </div>

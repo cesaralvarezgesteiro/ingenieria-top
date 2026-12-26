@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Curso Gratis: Resistencia de Materiales y Estructuras — ingenieria.top"
+  description="Domina esfuerzos normales, cortantes, diagramas de momentos flectores y cálculo de vigas en ingeniería."
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <article class="lg:col-span-2 space-y-8" is:raw>
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/cursos" class="hover:text-indigo-500">Cursos</a> /
+        <span class="text-amber-500">Resistencia de Materiales</span>
+      </nav>
+
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-500 text-xs font-mono">2.º Año</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-xs font-mono">100% Gratis</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-xs font-mono">5 horas</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Resistencia de Materiales y Estructuras
+        </h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">
+          Base esencial para Ingeniería Civil, Mecánica e Industrial: tensiones, deformaciones y flexión de vigas.
+        </p>
+      </div>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-xl font-bold">Módulo 1: Tensión Normal y Ley de Hooke</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Para una barra sometida a carga axial $N$ con sección $A$ y módulo de elasticidad $E$:
+        </p>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto text-sm">
+          $$\sigma = \frac{N}{A}, \qquad \varepsilon = \frac{\Delta L}{L}, \qquad \sigma = E \cdot \varepsilon$$
+        </div>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-xl font-bold">Módulo 2: Fórmula de Navier (Flexión Pura)</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          La tensión normal debida a un momento flector $M$ en una viga con momento de inercia $I$ a distancia $y$ del eje neutro es:
+        </p>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto text-sm">
+          $$\sigma(y) = -\frac{M \cdot y}{I}$$
+        </div>
+      </section>
+
+      <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+        <p class="text-sm font-medium">
+          Explora más en <a href="/examenes/industrial-mecanica" class="text-amber-500 underline font-semibold">Industrial y Mecánica</a> o en <a href="/examenes/civil" class="text-amber-500 underline font-semibold">Ingeniería Civil</a>.
+        </p>
+      </div>
+    </article>
+
+    <aside class="space-y-6">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 class="font-bold text-sm uppercase tracking-wider text-slate-400">Temario del Curso</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li class="text-amber-500 font-medium">1. Tensión Normal y Ley de Hooke</li>
+          <li>2. Fórmula de Navier (Flexión Pura)</li>
+          <li>3. Diagramas de Cortantes y Flectores</li>
+          <li>4. Torsión en Ejes Circulares</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Layout>

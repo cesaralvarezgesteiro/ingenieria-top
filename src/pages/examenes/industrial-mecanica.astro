@@ -24,8 +24,8 @@ const asignaturas = [
       <p class="text-slate-600 dark:text-slate-400">Problemas de examen con diagramas, tablas y desarrollo paso a paso.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {asignaturas.map((asig) => (
-        <a href="#lista" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition">
+      {asignaturas.map((asig, idx) => (
+        <a href={idx === 0 ? '/examenes/industrial-mecanica/termodinamica-upc-2024' : '/cursos/resistencia-de-materiales'} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
             <span class="text-xs font-mono px-2.5 py-1 rounded bg-amber-500/10 text-amber-400">{asig.examenes} exámenes</span>

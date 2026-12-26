@@ -4,12 +4,16 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  type?: 'website' | 'article';
 }
 
 const {
   title,
-  description = 'Cursos gratis de ingeniería, exámenes resueltos paso a paso, formularios PDF y guías técnicas en español.'
+  description = 'Cursos gratis de ingeniería, exámenes resueltos paso a paso, formularios PDF y calculadoras técnicas en español.',
+  type = 'website',
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://ingenieria.top').toString();
 ---
 
 <!doctype html>
@@ -18,13 +22,41 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <!-- OpenGraph / WhatsApp / Redes Sociales -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="ingenieria.top" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30">
     <!-- Navbar -->
@@ -35,15 +67,16 @@ const {
           <span>ingenieria<span class="text-indigo-500">.top</span></span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
           <a href="/carreras" class="hover:text-indigo-500 transition">Ingenierías</a>
           <a href="/cursos" class="hover:text-indigo-500 transition">Cursos Gratis</a>
           <a href="/examenes/tronco-comun" class="hover:text-indigo-500 transition">Exámenes</a>
           <a href="/formularios" class="hover:text-indigo-500 transition">Formularios</a>
+          <a href="/herramientas" class="hover:text-indigo-500 transition">Herramientas</a>
           <a href="/blog" class="hover:text-indigo-500 transition">Blog</a>
         </nav>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <button
             id="theme-toggle"
             type="button"
@@ -53,13 +86,33 @@ const {
             🌓
           </button>
           <a
-            href="#examenes"
-            class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm shadow-indigo-500/25 transition"
+            href="/#buscador"
+            class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm shadow-indigo-500/25 transition"
           >
             Buscar Exámenes
           </a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-sm transition"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
         </div>
       </div>
+
+      <!-- Menú móvil -->
+      <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+        <a href="/carreras" class="block py-1.5 hover:text-indigo-500 transition">Ingenierías</a>
+        <a href="/cursos" class="block py-1.5 hover:text-indigo-500 transition">Cursos Gratis</a>
+        <a href="/examenes/tronco-comun" class="block py-1.5 hover:text-indigo-500 transition">Exámenes Resueltos</a>
+        <a href="/formularios" class="block py-1.5 hover:text-indigo-500 transition">Formularios PDF</a>
+        <a href="/herramientas" class="block py-1.5 hover:text-indigo-500 transition">Herramientas</a>
+        <a href="/blog" class="block py-1.5 hover:text-indigo-500 transition">Blog</a>
+        <a href="/contacto" class="block py-1.5 hover:text-indigo-500 transition">Contacto</a>
+      </nav>
     </header>
 
     <main>
@@ -68,24 +121,63 @@ const {
 
     <!-- Footer -->
     <footer class="border-t border-slate-200 dark:border-slate-800 mt-20 py-12 bg-white/50 dark:bg-slate-950">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-        <div class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
-          <span class="w-6 h-6 rounded bg-indigo-600 text-white flex items-center justify-center font-mono text-xs">∑</span>
-          <span>ingenieria.top</span>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+            <span class="w-6 h-6 rounded bg-indigo-600 text-white flex items-center justify-center font-mono text-xs">∑</span>
+            <span>ingenieria.top</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">
+            Plataforma abierta con cursos gratis, exámenes resueltos paso a paso, formularios y calculadoras para estudiantes de ingeniería.
+          </p>
         </div>
+
+        <div class="space-y-2">
+          <h3 class="font-semibold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Estudio</h3>
+          <ul class="space-y-1.5 text-slate-500">
+            <li><a href="/carreras" class="hover:text-indigo-500 transition">Todas las Ingenierías</a></li>
+            <li><a href="/cursos" class="hover:text-indigo-500 transition">Cursos Gratis</a></li>
+            <li><a href="/examenes/tronco-comun" class="hover:text-indigo-500 transition">Exámenes de Tronco Común</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-semibold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Recursos</h3>
+          <ul class="space-y-1.5 text-slate-500">
+            <li><a href="/formularios" class="hover:text-indigo-500 transition">Formularios PDF</a></li>
+            <li><a href="/herramientas" class="hover:text-indigo-500 transition">Calculadoras Online</a></li>
+            <li><a href="/blog" class="hover:text-indigo-500 transition">Blog Técnico</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-semibold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Legal y Contacto</h3>
+          <ul class="space-y-1.5 text-slate-500">
+            <li><a href="/contacto" class="hover:text-indigo-500 transition">Contacto</a></li>
+            <li><a href="/privacidad" class="hover:text-indigo-500 transition">Privacidad y Aviso Legal</a></li>
+            <li><a href="/sitemap-index.xml" class="hover:text-indigo-500 transition">Sitemap XML</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p>© 2026 ingenieria.top — Educación abierta en ingeniería.</p>
-        <div class="flex gap-5">
-          <a href="#cursos" class="hover:text-indigo-500 transition">Cursos</a>
-          <a href="#examenes" class="hover:text-indigo-500 transition">Exámenes</a>
-          <a href="#blog" class="hover:text-indigo-500 transition">Blog</a>
-        </div>
+        <p>Hecho para estudiar rápido y sin distracciones.</p>
       </div>
     </footer>
 
     <script>
       const toggle = document.getElementById('theme-toggle');
       toggle?.addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn?.addEventListener('click', () => {
+        const isHidden = mobileMenu?.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
       });
     </script>
   </body>
