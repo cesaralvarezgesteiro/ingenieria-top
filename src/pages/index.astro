@@ -274,8 +274,8 @@ const posts = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {posts.map((post) => (
-        <a href="#blog" class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
+      {posts.map((post, idx) => (
+        <a href={idx === 1 ? '/blog/matlab-vs-python-ingenieria' : '/blog'} class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
           <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
             <span class="text-indigo-500">{post.cat}</span>
             <span>{post.lectura}</span>

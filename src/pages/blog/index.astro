@@ -1,0 +1,67 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const posts = [
+  {
+    slug: '/blog/matlab-vs-python-ingenieria',
+    cat: 'Software',
+    titulo: 'MATLAB vs Python en ingeniería: cuándo usar cada uno',
+    lectura: '4 min lectura',
+    resumen: 'Comparativa práctica según tu rama, prácticas de laboratorio, coste de licencia y salidas laborales.',
+  },
+  {
+    slug: '#proximamente',
+    cat: 'Salidas Profesionales',
+    titulo: 'Las 7 especialidades de ingeniería mejor pagadas en 2026',
+    lectura: '5 min lectura',
+    resumen: 'Análisis de demanda, salarios de entrada y perfiles más buscados.',
+  },
+  {
+    slug: '#proximamente',
+    cat: 'Productividad',
+    titulo: 'Cómo preparar un examen final de Cálculo en 7 días',
+    lectura: '6 min lectura',
+    resumen: 'Plan de repaso por bloques: límites, derivadas, integrales y simulacros.',
+  },
+];
+---
+
+<Layout
+  title="Blog de Ingeniería: Software, Salidas y Consejos — ingenieria.top"
+  description="Artículos técnicos, comparativas de software (Python, MATLAB, AutoCAD), salidas profesionales y guías de estudio."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <span class="text-indigo-500">Blog</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Blog Técnico</h1>
+      <p class="text-slate-600 dark:text-slate-400">
+        Guías de software, orientación académica y salidas profesionales para estudiantes de ingeniería.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {posts.map((post) => (
+        <a
+          href={post.slug}
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+              <span class="text-indigo-500">{post.cat}</span>
+              <span>{post.lectura}</span>
+            </div>
+            <h2 class="font-bold text-lg mb-2">{post.titulo}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{post.resumen}</p>
+          </div>
+          <div class="mt-5 text-sm font-semibold text-indigo-500">
+            {post.slug === '#proximamente' ? 'Próximamente' : 'Leer artículo →'}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
