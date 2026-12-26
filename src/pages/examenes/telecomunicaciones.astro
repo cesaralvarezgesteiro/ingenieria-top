@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const asignaturas = [
+  { nombre: 'Señales y Sistemas', desc: 'Transformada de Fourier, Laplace, muestreo y sistemas LTI.', examenes: 18 },
+  { nombre: 'Redes y Telemática', desc: 'Arquitectura TCP/IP, enrutamiento, conmutación y protocolos.', examenes: 16 },
+  { nombre: 'Antenas y Propagación', desc: 'Líneas de transmisión, carta de Smith, radiación y enlaces.', examenes: 12 },
+  { nombre: 'Tratamiento Digital de Señales', desc: 'DFT, FFT, filtros FIR/IIR y procesamiento espectral.', examenes: 14 },
+];
+---
+
+<Layout
+  title="Exámenes Resueltos de Ingeniería de Telecomunicaciones — ingenieria.top"
+  description="Exámenes resueltos paso a paso de Señales y Sistemas, Redes, Antenas, Carta de Smith y Tratamiento Digital de Señales."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <span>Exámenes</span> /
+      <span class="text-sky-500">Telecomunicaciones</span>
+    </nav>
+    <div class="max-w-3xl mb-10">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Exámenes Resueltos de Telecomunicaciones</h1>
+      <p class="text-slate-600 dark:text-slate-400">Parciales y finales resueltos de señales, redes, transmisión y DSP.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {asignaturas.map((asig) => (
+        <a href="#lista" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xl font-bold">{asig.nombre}</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-sky-500/10 text-sky-400">{asig.examenes} exámenes</span>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">{asig.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
