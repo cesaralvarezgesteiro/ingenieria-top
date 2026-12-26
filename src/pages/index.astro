@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 const ramas = [
   {
     nombre: 'Tronco Común (1.º y 2.º)',
+    href: '/examenes/tronco-comun',
     icono: '∫',
     desc: 'Cálculo, Álgebra Lineal, Física Mecánica, Estadística y Programación.',
     stats: '24 cursos · 120+ exámenes',
@@ -11,6 +12,7 @@ const ramas = [
   },
   {
     nombre: 'Ingeniería Informática',
+    href: '/examenes/informatica',
     icono: '💻',
     desc: 'Estructuras de Datos, Algoritmos, Bases de Datos, Redes y SO.',
     stats: '18 cursos · 85+ exámenes',
@@ -18,6 +20,7 @@ const ramas = [
   },
   {
     nombre: 'Industrial y Mecánica',
+    href: '/examenes/industrial-mecanica',
     icono: '⚙️',
     desc: 'Termodinámica, Mecánica de Fluidos, Resistencia de Materiales.',
     stats: '15 cursos · 90+ exámenes',
@@ -25,6 +28,7 @@ const ramas = [
   },
   {
     nombre: 'Eléctrica y Electrónica',
+    href: '/examenes/electrica-electronica',
     icono: '⚡',
     desc: 'Teoría de Circuitos, Electromagnetismo, Señales y Sistemas.',
     stats: '12 cursos · 60+ exámenes',
@@ -32,6 +36,7 @@ const ramas = [
   },
   {
     nombre: 'Ingeniería Civil',
+    href: '/examenes/civil',
     icono: '🌉',
     desc: 'Estructuras, Hormigón Armado, Hidráulica y Geotecnia.',
     stats: '10 cursos · 45+ exámenes',
@@ -39,6 +44,7 @@ const ramas = [
   },
   {
     nombre: 'Química y Materiales',
+    href: '/examenes/quimica-materiales',
     icono: '⚗️',
     desc: 'Balances de Materia, Cinética Química y Ciencia de Materiales.',
     stats: '9 cursos · 35+ exámenes',
@@ -161,8 +167,8 @@ const posts = [
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {ramas.map((rama, idx) => (
-        <a href={idx === 0 ? '/examenes/tronco-comun' : '#examenes'} class={`group p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 transition ${rama.color.split(' ')[2]}`}>
+      {ramas.map((rama) => (
+        <a href={rama.href} class={`group p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 transition ${rama.color.split(' ')[2]}`}>
           <div class={`w-10 h-10 rounded-xl flex items-center justify-center text-xl mb-4 ${rama.color.split(' ').slice(0, 2).join(' ')}`}>
             {rama.icono}
           </div>

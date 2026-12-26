@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const asignaturas = [
+  { nombre: 'Balances de Materia y Energía', desc: 'Sistemas con y sin reacción química, recirculación.', examenes: 12 },
+  { nombre: 'Cinética Química y Reactores', desc: 'Reactores ideales CSTR, PFR y discontinuos.', examenes: 10 },
+  { nombre: 'Operaciones de Separación', desc: 'Destilación, absorción y extracción líquido-líquido.', examenes: 7 },
+  { nombre: 'Ciencia de Materiales', desc: 'Diagramas de fases, aceros y propiedades mecánicas.', examenes: 6 },
+];
+---
+
+<Layout
+  title="Exámenes Resueltos de Ingeniería Química y Materiales — ingenieria.top"
+  description="Exámenes resueltos de Balances de Materia, Cinética Química, Reactores y Ciencia de Materiales."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <span>Exámenes</span> /
+      <span class="text-purple-500">Química y Materiales</span>
+    </nav>
+    <div class="max-w-3xl mb-10">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Exámenes Resueltos de Química y Materiales</h1>
+      <p class="text-slate-600 dark:text-slate-400">Solucionarios de balances, reactores, operaciones unitarias y materiales.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {asignaturas.map((asig) => (
+        <a href="#lista" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xl font-bold">{asig.nombre}</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-purple-500/10 text-purple-400">{asig.examenes} exámenes</span>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">{asig.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
