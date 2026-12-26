@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Cursos gratis de ingeniería, exámenes resueltos paso a paso, formularios PDF y guías técnicas en español.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-mono text-sm shadow-sm shadow-indigo-500/30">∑</span>
+          <span>ingenieria<span class="text-indigo-500">.top</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#ramas" class="hover:text-indigo-500 transition">Ramas</a>
+          <a href="#cursos" class="hover:text-indigo-500 transition">Cursos Gratis</a>
+          <a href="#examenes" class="hover:text-indigo-500 transition">Exámenes Resueltos</a>
+          <a href="#recursos" class="hover:text-indigo-500 transition">Formularios</a>
+          <a href="#blog" class="hover:text-indigo-500 transition">Blog</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-sm transition"
+            aria-label="Cambiar tema"
+          >
+            🌓
+          </button>
+          <a
+            href="#examenes"
+            class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm shadow-indigo-500/25 transition"
+          >
+            Buscar Exámenes
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 mt-20 py-12 bg-white/50 dark:bg-slate-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <div class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
+          <span class="w-6 h-6 rounded bg-indigo-600 text-white flex items-center justify-center font-mono text-xs">∑</span>
+          <span>ingenieria.top</span>
+        </div>
+        <p>© 2026 ingenieria.top — Educación abierta en ingeniería.</p>
+        <div class="flex gap-5">
+          <a href="#cursos" class="hover:text-indigo-500 transition">Cursos</a>
+          <a href="#examenes" class="hover:text-indigo-500 transition">Exámenes</a>
+          <a href="#blog" class="hover:text-indigo-500 transition">Blog</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    </script>
+  </body>
+</html>

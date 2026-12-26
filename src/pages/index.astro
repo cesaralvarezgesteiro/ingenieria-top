@@ -1,0 +1,332 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const ramas = [
+  {
+    nombre: 'Tronco Común (1.º y 2.º)',
+    icono: '∫',
+    desc: 'Cálculo, Álgebra Lineal, Física Mecánica, Estadística y Programación.',
+    stats: '24 cursos · 120+ exámenes',
+    color: 'text-indigo-500 bg-indigo-500/10 hover:border-indigo-500/50',
+  },
+  {
+    nombre: 'Ingeniería Informática',
+    icono: '💻',
+    desc: 'Estructuras de Datos, Algoritmos, Bases de Datos, Redes y SO.',
+    stats: '18 cursos · 85+ exámenes',
+    color: 'text-cyan-500 bg-cyan-500/10 hover:border-cyan-500/50',
+  },
+  {
+    nombre: 'Industrial y Mecánica',
+    icono: '⚙️',
+    desc: 'Termodinámica, Mecánica de Fluidos, Resistencia de Materiales.',
+    stats: '15 cursos · 90+ exámenes',
+    color: 'text-amber-500 bg-amber-500/10 hover:border-amber-500/50',
+  },
+  {
+    nombre: 'Eléctrica y Electrónica',
+    icono: '⚡',
+    desc: 'Teoría de Circuitos, Electromagnetismo, Señales y Sistemas.',
+    stats: '12 cursos · 60+ exámenes',
+    color: 'text-emerald-500 bg-emerald-500/10 hover:border-emerald-500/50',
+  },
+  {
+    nombre: 'Ingeniería Civil',
+    icono: '🌉',
+    desc: 'Estructuras, Hormigón Armado, Hidráulica y Geotecnia.',
+    stats: '10 cursos · 45+ exámenes',
+    color: 'text-rose-500 bg-rose-500/10 hover:border-rose-500/50',
+  },
+  {
+    nombre: 'Química y Materiales',
+    icono: '⚗️',
+    desc: 'Balances de Materia, Cinética Química y Ciencia de Materiales.',
+    stats: '9 cursos · 35+ exámenes',
+    color: 'text-purple-500 bg-purple-500/10 hover:border-purple-500/50',
+  },
+];
+
+const examenes = [
+  {
+    tag: 'CÁLCULO I · UPM · 2025',
+    titulo: 'Examen Final: Límites, Derivadas e Integrales',
+    detalle: '4 ejercicios resueltos paso a paso con LaTeX',
+    badge: 'Final Resuelto',
+  },
+  {
+    tag: 'TERMODINÁMICA · UPC · 2024',
+    titulo: 'Parcial 1: Primer Principio y Ciclos de Potencia',
+    detalle: '3 problemas con diagramas T-s y tablas',
+    badge: 'Parcial Resuelto',
+  },
+  {
+    tag: 'ÁLGEBRA LINEAL · UAM · 2025',
+    titulo: 'Diagonalización, Autovalores y Subespacios',
+    detalle: '5 ejercicios explicados desde cero',
+    badge: 'Final Resuelto',
+  },
+  {
+    tag: 'CIRCUITOS · UC3M · 2024',
+    titulo: 'Análisis Nodal, Thévenin y Régimen Permanente',
+    detalle: '4 problemas con fasores paso a paso',
+    badge: 'Parcial Resuelto',
+  },
+];
+
+const cursos = [
+  {
+    nivel: '1.º Año',
+    titulo: 'Cálculo Diferencial e Integral desde Cero',
+    lecciones: '18 lecciones · 6h',
+    desc: 'Domina límites, derivadas, integrales y series con ejercicios de examen.',
+  },
+  {
+    nivel: 'Tronco Común',
+    titulo: 'Python para Ingeniería y Cálculo Numérico',
+    lecciones: '14 lecciones · 4.5h',
+    desc: 'NumPy, Matplotlib y resolución de ecuaciones sin perder tiempo.',
+  },
+  {
+    nivel: '2.º Año',
+    titulo: 'Resistencia de Materiales y Estructuras',
+    lecciones: '16 lecciones · 5h',
+    desc: 'Diagramas de esfuerzos, flexión, torsión y vigas hiperestáticas.',
+  },
+];
+
+const posts = [
+  {
+    cat: 'Salidas Profesionales',
+    titulo: 'Las 7 especialidades de ingeniería mejor pagadas en 2026',
+    lectura: '5 min lectura',
+  },
+  {
+    cat: 'Software',
+    titulo: 'MATLAB vs Python en ingeniería: cuándo usar cada uno',
+    lectura: '4 min lectura',
+  },
+  {
+    cat: 'Productividad',
+    titulo: 'Cómo preparar un examen final de Cálculo en 7 días',
+    lectura: '6 min lectura',
+  },
+];
+---
+
+<Layout title="ingenieria.top — Cursos Gratis, Exámenes Resueltos y Recursos">
+  <!-- Hero de Alto CTR -->
+  <section class="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-6">
+        <span>⚡ +400 exámenes resueltos y cursos 100% gratis</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
+        Aprueba ingeniería con <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">cursos gratis</span> y exámenes paso a paso
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
+        Solucionarios reales de universidades, rutas de estudio sin relleno, formularios PDF y calculadoras técnicas.
+      </p>
+
+      <!-- Buscador Protagonista -->
+      <div class="max-w-2xl mx-auto relative mb-5">
+        <input
+          type="text"
+          placeholder="Busca tu asignatura, examen o universidad (ej: Cálculo I UPM, Termodinámica)..."
+          class="w-full px-5 py-4 pl-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
+        />
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+      </div>
+
+      <!-- Chips de acceso rápido -->
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="text-slate-500">Populares:</span>
+        <a href="#examenes" class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 hover:bg-indigo-500/20 hover:text-indigo-400 transition">Cálculo I</a>
+        <a href="#examenes" class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 hover:bg-indigo-500/20 hover:text-indigo-400 transition">Álgebra Lineal</a>
+        <a href="#examenes" class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 hover:bg-indigo-500/20 hover:text-indigo-400 transition">Termodinámica</a>
+        <a href="#examenes" class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 hover:bg-indigo-500/20 hover:text-indigo-400 transition">Circuitos</a>
+        <a href="#cursos" class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 hover:bg-indigo-500/20 hover:text-indigo-400 transition">Python</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ramas de Ingeniería -->
+  <section id="ramas" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-end justify-between mb-7">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Explora por rama</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Accede directo a los cursos y exámenes de tu carrera</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {ramas.map((rama, idx) => (
+        <a href={idx === 0 ? '/examenes/tronco-comun' : '#examenes'} class={`group p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 transition ${rama.color.split(' ')[2]}`}>
+          <div class={`w-10 h-10 rounded-xl flex items-center justify-center text-xl mb-4 ${rama.color.split(' ').slice(0, 2).join(' ')}`}>
+            {rama.icono}
+          </div>
+          <h3 class="font-semibold text-lg group-hover:text-indigo-400 transition">{rama.nombre}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{rama.desc}</p>
+          <div class="mt-4 text-xs font-mono text-indigo-500">{rama.stats} →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Exámenes Resueltos Recientes -->
+  <section id="examenes" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-7">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Exámenes resueltos recientes</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Soluciones paso a paso con fórmulas claras</p>
+      </div>
+      <a href="#examenes" class="text-sm font-semibold text-indigo-500 hover:underline">Ver todos →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {examenes.map((ex) => (
+        <a href="#examenes" class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
+          <div>
+            <div class="text-xs font-mono text-indigo-500 mb-1">{ex.tag}</div>
+            <h3 class="font-semibold">{ex.titulo}</h3>
+            <p class="text-xs text-slate-500 mt-1">{ex.detalle}</p>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-xs font-medium">
+            {ex.badge}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Cursos Gratis Destacados -->
+  <section id="cursos" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-7">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Cursos gratis destacados</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Rutas prácticas para dominar las asignaturas filtro</p>
+      </div>
+      <a href="#cursos" class="text-sm font-semibold text-indigo-500 hover:underline">Ver catálogo →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {cursos.map((curso) => (
+        <a href="#cursos" class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+              <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">{curso.nivel}</span>
+              <span>{curso.lecciones}</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">{curso.titulo}</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{curso.desc}</p>
+          </div>
+          <div class="mt-5 text-sm font-semibold text-indigo-500">Empezar gratis →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Formularios PDF y Calculadoras -->
+  <section id="recursos" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-7 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded">Descarga Directa</span>
+          <h3 class="text-2xl font-bold mt-4 mb-2">📄 Formularios y Chuletas PDF</h3>
+          <p class="text-indigo-100 text-sm">
+            Resúmenes de 1 página listos para imprimir: derivadas, integrales, transformadas de Laplace y tablas termodinámicas.
+          </p>
+        </div>
+        <a href="#recursos" class="mt-6 inline-block w-fit px-5 py-2.5 rounded-xl bg-white text-indigo-600 font-semibold text-sm hover:bg-indigo-50 transition">
+          Ver 30+ formularios gratis
+        </a>
+      </div>
+
+      <div class="p-7 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-500 bg-cyan-500/10 px-2.5 py-1 rounded">Herramientas Web</span>
+          <h3 class="text-2xl font-bold mt-4 mb-2">🧮 Calculadoras de Ingeniería</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">
+            Conversor de unidades técnicas, calculadora de matrices paso a paso, ley de Ohm y análisis rápido de vigas.
+          </p>
+        </div>
+        <a href="#recursos" class="mt-6 inline-block w-fit px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-semibold text-sm hover:bg-slate-800 dark:hover:bg-slate-700 transition">
+          Abrir herramientas →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Técnico -->
+  <section id="blog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-end justify-between mb-7">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Últimos artículos del blog</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Orientación académica, software y salidas profesionales</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {posts.map((post) => (
+        <a href="#blog" class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+            <span class="text-indigo-500">{post.cat}</span>
+            <span>{post.lectura}</span>
+          </div>
+          <h3 class="font-semibold text-base leading-snug">{post.titulo}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes (FAQs + Schema) -->
+  <section id="faqs" class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <h2 class="text-2xl font-bold tracking-tight text-center mb-8">Preguntas Frecuentes</h2>
+    <div class="space-y-3">
+      <details class="p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer">¿Los cursos y exámenes resueltos son realmente gratis?</summary>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+          Sí, todo el contenido principal de ingenieria.top (cursos, solucionarios paso a paso y formularios PDF) es de acceso gratuito y sin registro obligatorio.
+        </p>
+      </details>
+      <details class="p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer">¿De qué universidades son los exámenes resueltos?</summary>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+          Recopilamos y resolvemos exámenes reales de universidades como UPM, UPC, UAM, UC3M, UNAM, UBA y otras escuelas técnicas de habla hispana.
+        </p>
+      </details>
+      <details class="p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer">¿Cómo puedo pedir la solución de un examen concreto?</summary>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+          Puedes enviarnos el enunciado desde la sección de contacto y priorizamos los exámenes más solicitados por la comunidad cada semana.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Los cursos y exámenes resueltos son realmente gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, todo el contenido principal de ingenieria.top (cursos, solucionarios paso a paso y formularios PDF) es de acceso gratuito y sin registro obligatorio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿De qué universidades son los exámenes resueltos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recopilamos y resolvemos exámenes reales de universidades como UPM, UPC, UAM, UC3M, UNAM, UBA y otras escuelas técnicas de habla hispana."
+          }
+        }
+      ]
+    }
+  </script>
+</Layout>
