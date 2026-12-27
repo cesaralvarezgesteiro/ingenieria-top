@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Cómo no suspender Termodinámica en el primer parcial — ingenieria.top"
+  description="Los 5 errores más comunes en el primer parcial de Termodinámica y cómo evitarlos: unidades, signo de trabajo, gas ideal y ciclo de Carnot."
+  type="article"
+  image="/images/curso-resistencia.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-amber-500">Termodinámica</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-amber-500">TERMODINÁMICA · 5 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Cómo no suspender Termodinámica en el primer parcial
+      </h1>
+      <img
+        src="/images/curso-resistencia.webp"
+        alt="Cómo no suspender Termodinámica en el primer parcial"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        La mayoría de los suspensos en el primer parcial de Termodinámica no ocurren por no saber fórmulas, sino por <strong>errores de unidades, signos y sistema</strong>. Si evitas estos 5 fallos, tienes medio aprobado en el bolsillo:
+      </p>
+
+      <ol class="list-decimal pl-5 space-y-3" is:raw>
+        <li>
+          <strong>Mezclar unidades (bar, atm, Pa, L, m³):</strong> Antes de operar, pásalo todo al Sistema Internacional. Si tienes dudas, practica con nuestro <a href="/herramientas/conversor-presion" class="text-amber-500 underline font-semibold">conversor de presión</a>.
+        </li>
+        <li>
+          <strong>Olvidar los Kelvin en el gas ideal:</strong> En $PV = nRT$ y en el rendimiento de Carnot $\eta = 1 - \frac{T_F}{T_C}$, la temperatura va <strong>siempre en Kelvin</strong> ($T(\text{K}) = T(^\circ\text{C}) + 273{,}15$).
+        </li>
+        <li>
+          <strong>Confundir el convenio de signos del trabajo:</strong> Anota arriba de la hoja tu convenio (en sistemas cerrados suele ser $\Delta U = Q - W$, con $W &gt; 0$ cuando el gas se expande y realiza trabajo).
+        </li>
+        <li>
+          <strong>No dibujar el diagrama $P$-$V$ o $T$-$s$:</strong> Un boceto de 20 segundos te muestra de un vistazo qué procesos son isotérmicos, isóbaros, isócoros o adiabáticos.
+        </li>
+        <li>
+          <strong>No distinguir sistema cerrado vs volumen de control:</strong> En sistemas cerrados usas energía interna ($U$); en compresores, turbinas o toberas (flujo estacionario) usas <strong>entalpía ($h$)</strong>.
+        </li>
+      </ol>
+
+      <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 mt-6 space-y-2">
+        <p class="text-sm font-medium">
+          Pon esto en práctica ahora con el <a href="/examenes/industrial-mecanica/termodinamica-upc-2024" class="text-amber-500 underline font-semibold">Parcial 1 de Termodinámica Resuelto (UPC 2024)</a> y repasa los <a href="/formularios" class="text-amber-500 underline font-semibold">Formularios PDF</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>
