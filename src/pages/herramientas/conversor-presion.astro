@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
+---
+
+<Layout
+  title="Conversor de Presión Online: bar, psi, atm, Pa, kPa — ingenieria.top"
+  description="Convierte unidades de presión al instante entre Pascales (Pa), kPa, bar, atmósferas (atm), psi y mmHg con tabla de equivalencias."
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/herramientas" class="hover:text-indigo-500">Herramientas</a> /
+      <span class="text-cyan-500">Conversor de Presión</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Conversor de Presión</h1>
+    <p class="text-slate-600 dark:text-slate-400 mb-8">
+      Convierte valores entre Pa, kPa, bar, atm, psi y mmHg al instante para tus problemas de Termodinámica y Fluidos.
+    </p>
+
+    <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="p-val" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Valor</label>
+          <input id="p-val" type="number" step="any" value="1" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-mono" />
+        </div>
+        <div>
+          <label for="p-unit" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Unidad de origen</label>
+          <select id="p-unit" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-mono">
+            <option value="100000">bar</option>
+            <option value="101325">atm (atmósfera estándar)</option>
+            <option value="1">Pa (Pascal)</option>
+            <option value="1000">kPa (Kilopascal)</option>
+            <option value="6894.757">psi (lb/in²)</option>
+            <option value="133.322">mmHg (Torr)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="p-out" class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-sm"></div>
+    </div>
+
+    <CategorySeoBlock
+      categoryName="Conversor de Presión"
+      categoryPath="/herramientas/conversor-presion"
+      seoTitle="Equivalencias rápidas de presión"
+      seoText="1 atm = 101 325 Pa = 1,01325 bar = 14,696 psi = 760 mmHg. En problemas de gas ideal recuerda pasar siempre a Pascales (Pa)."
+      relatedLinks={[
+        { label: 'Examen Termodinámica', href: '/examenes/industrial-mecanica/termodinamica-upc-2024' },
+        { label: 'Formularios PDF', href: '/formularios' },
+        { label: 'Más calculadoras', href: '/herramientas' },
+      ]}
+      faqs={[
+        { q: '¿Cuántos bar son 1 atm?', a: '1 atm equivale exactamente a 1,01325 bar (o 101 325 Pascales).' },
+        { q: '¿Cuántos psi son 1 bar?', a: '1 bar equivale aproximadamente a 14,504 psi.' },
+      ]}
+    />
+  </section>
+
+  <script>
+    const pVal = document.getElementById('p-val') as HTMLInputElement;
+    const pUnit = document.getElementById('p-unit') as HTMLSelectElement;
+    const pOut = document.getElementById('p-out');
+
+    function calc() {
+      const pa = (parseFloat(pVal.value) || 0) * parseFloat(pUnit.value);
+      const items = [
+        ['Pa', pa.toLocaleString('es-ES', { maximumFractionDigits: 2 })],
+        ['kPa', (pa / 1000).toLocaleString('es-ES', { maximumFractionDigits: 4 })],
+        ['bar', (pa / 100000).toLocaleString('es-ES', { maximumFractionDigits: 5 })],
+        ['atm', (pa / 101325).toLocaleString('es-ES', { maximumFractionDigits: 5 })],
+        ['psi', (pa / 6894.757).toLocaleString('es-ES', { maximumFractionDigits: 4 })],
+        ['mmHg', (pa / 133.322).toLocaleString('es-ES', { maximumFractionDigits: 2 })],
+      ];
+      if (pOut) {
+        pOut.innerHTML = items
+          .map(
+            ([label, val]) =>
+              `<div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800/70"><div class="text-[11px] text-slate-400">${label}</div><div class="font-bold text-base mt-0.5">${val}</div></div>`
+          )
+          .join('');
+      }
+    }
+
+    pVal?.addEventListener('input', calc);
+    pUnit?.addEventListener('change', calc);
+    calc();
+  </script>
+</Layout>

@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
+---
+
+<Layout
+  title="Calculadora de Determinantes 2x2 y 3x3 Paso a Paso — ingenieria.top"
+  description="Calcula el determinante de una matriz 2x2 o 3x3 al instante con el desarrollo paso a paso (regla de Sarrus) para Álgebra Lineal."
+  image="/images/curso-calculo.jpg"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/herramientas" class="hover:text-indigo-500">Herramientas</a> /
+      <span class="text-indigo-500">Determinantes</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Calculadora de Determinantes</h1>
+    <p class="text-slate-600 dark:text-slate-400 mb-8">
+      Resuelve determinantes de matrices 2×2 y 3×3 con desarrollo paso a paso (regla de Sarrus) para comprobar tus ejercicios de Álgebra Lineal.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 2x2 -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-lg font-bold">Matriz 2×2</h2>
+        <div class="grid grid-cols-2 gap-2 max-w-[200px]">
+          <input id="m2-a" type="number" step="any" value="3" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center" />
+          <input id="m2-b" type="number" step="any" value="1" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center" />
+          <input id="m2-c" type="number" step="any" value="2" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center" />
+          <input id="m2-d" type="number" step="any" value="4" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center" />
+        </div>
+        <div id="m2-out" class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs space-y-1"></div>
+      </div>
+
+      <!-- 3x3 -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-lg font-bold">Matriz 3×3 (Sarrus)</h2>
+        <div class="grid grid-cols-3 gap-2 max-w-[260px]">
+          <input id="m3-11" type="number" step="any" value="1" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-12" type="number" step="any" value="2" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-13" type="number" step="any" value="3" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-21" type="number" step="any" value="0" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-22" type="number" step="any" value="4" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-23" type="number" step="any" value="5" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-31" type="number" step="any" value="1" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-32" type="number" step="any" value="0" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+          <input id="m3-33" type="number" step="any" value="6" class="px-2 py-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-center text-sm" />
+        </div>
+        <div id="m3-out" class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs space-y-1"></div>
+      </div>
+    </div>
+
+    <CategorySeoBlock
+      categoryName="Calculadora de Determinantes"
+      categoryPath="/herramientas/calculadora-determinantes"
+      seoTitle="Determinantes e invertibilidad de matrices"
+      seoText="Una matriz cuadrada es invertible (tiene inversa) si y solo si su determinante es distinto de cero (det(A) ≠ 0). En Python puedes comprobarlo con np.linalg.det(A)."
+      relatedLinks={[
+        { label: 'Curso de Python', href: '/cursos/python-para-ingenieria' },
+        { label: 'Tronco Común', href: '/examenes/tronco-comun' },
+        { label: 'Más calculadoras', href: '/herramientas' },
+      ]}
+      faqs={[
+        { q: '¿Qué significa si det(A) = 0?', a: 'La matriz es singular (no invertible) y sus filas o columnas son linealmente dependientes.' },
+        { q: '¿Cómo se aplica la regla de Sarrus?', a: 'Se suman los productos de las 3 diagonales principales y se restan los productos de las 3 diagonales secundarias.' },
+      ]}
+    />
+  </section>
+
+  <script>
+    const getVal = (id: string) => parseFloat((document.getElementById(id) as HTMLInputElement)?.value) || 0;
+
+    function calc2() {
+      const a = getVal('m2-a'), b = getVal('m2-b'), c = getVal('m2-c'), d = getVal('m2-d');
+      const det = a * d - b * c;
+      const out = document.getElementById('m2-out');
+      if (out) {
+        out.innerHTML = `
+          <div>det = (${a}·${d}) - (${b}·${c}) = ${a * d} - ${b * c}</div>
+          <div class="text-base font-bold text-indigo-500 pt-1">det(A) = ${det}</div>
+          <div class="text-[11px] text-slate-500">${det !== 0 ? 'Matriz invertible' : 'Matriz singular (no invertible)'}</div>
+        `;
+      }
+    }
+
+    function calc3() {
+      const a11 = getVal('m3-11'), a12 = getVal('m3-12'), a13 = getVal('m3-13');
+      const a21 = getVal('m3-21'), a22 = getVal('m3-22'), a23 = getVal('m3-23');
+      const a31 = getVal('m3-31'), a32 = getVal('m3-32'), a33 = getVal('m3-33');
+      const pos = a11 * a22 * a33 + a12 * a23 * a31 + a13 * a21 * a32;
+      const neg = a13 * a22 * a31 + a11 * a23 * a32 + a12 * a21 * a33;
+      const det = pos - neg;
+      const out = document.getElementById('m3-out');
+      if (out) {
+        out.innerHTML = `
+          <div>(+) Diagonales: ${pos}</div>
+          <div>(-) Secundarias: ${neg}</div>
+          <div class="text-base font-bold text-indigo-500 pt-1">det(A) = ${det}</div>
+          <div class="text-[11px] text-slate-500">${det !== 0 ? 'Matriz invertible' : 'Matriz singular (no invertible)'}</div>
+        `;
+      }
+    }
+
+    ['m2-a', 'm2-b', 'm2-c', 'm2-d'].forEach((id) => document.getElementById(id)?.addEventListener('input', calc2));
+    ['m3-11', 'm3-12', 'm3-13', 'm3-21', 'm3-22', 'm3-23', 'm3-31', 'm3-32', 'm3-33'].forEach((id) =>
+      document.getElementById(id)?.addEventListener('input', calc3)
+    );
+    calc2();
+    calc3();
+  </script>
+</Layout>

@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
+---
+
+<Layout
+  title="Calculadora Ley de Ohm y Potencia Eléctrica (V, I, R, P) — ingenieria.top"
+  description="Calcula tensión (V), corriente (I), resistencia (R) y potencia eléctrica (P) en vatios al instante con la Ley de Ohm."
+  image="/images/examen-circuitos.jpg"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/herramientas" class="hover:text-indigo-500">Herramientas</a> /
+      <span class="text-emerald-500">Ley de Ohm</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Calculadora Ley de Ohm y Potencia</h1>
+    <p class="text-slate-600 dark:text-slate-400 mb-8">
+      Introduce la tensión y la resistencia para obtener al instante la corriente (I) y la potencia disipada (P).
+    </p>
+
+    <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="ohm-v" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Tensión V (Voltios)</label>
+          <input id="ohm-v" type="number" step="any" value="12" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-mono" />
+        </div>
+        <div>
+          <label for="ohm-r" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Resistencia R (Ohmios Ω)</label>
+          <input id="ohm-r" type="number" step="any" value="4" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-mono" />
+        </div>
+      </div>
+
+      <div id="ohm-out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-sm"></div>
+    </div>
+
+    <CategorySeoBlock
+      categoryName="Calculadora Ley de Ohm"
+      categoryPath="/herramientas/calculadora-ley-de-ohm"
+      seoTitle="Fórmulas fundamentales de circuitos en continua"
+      seoText="Ley de Ohm: V = I · R. Potencia eléctrica: P = V · I = I² · R = V² / R."
+      relatedLinks={[
+        { label: 'Divisor de Tensión', href: '/herramientas/divisor-de-tension' },
+        { label: 'Examen Circuitos UC3M', href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
+        { label: 'Más calculadoras', href: '/herramientas' },
+      ]}
+      faqs={[
+        { q: '¿Cómo se calcula la potencia si solo conozco V y R?', a: 'Usa P = V² / R. Por ejemplo, 12 V sobre 4 Ω disipan 144 / 4 = 36 W.' },
+        { q: '¿En qué unidad se mide la corriente?', a: 'En Amperios (A). Para miliamperios (mA), multiplica el resultado por 1000.' },
+      ]}
+    />
+  </section>
+
+  <script>
+    const vInput = document.getElementById('ohm-v') as HTMLInputElement;
+    const rInput = document.getElementById('ohm-r') as HTMLInputElement;
+    const out = document.getElementById('ohm-out');
+
+    function calc() {
+      const v = parseFloat(vInput.value) || 0;
+      const r = parseFloat(rInput.value) || 0;
+      if (!out) return;
+      if (r <= 0) {
+        out.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-rose-500/10 text-rose-500">La resistencia R debe ser mayor que 0.</div>`;
+        return;
+      }
+      const i = v / r;
+      const p = v * i;
+      out.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800/70"><div class="text-[11px] text-slate-400">Corriente (I)</div><div class="font-bold text-lg text-emerald-500 mt-0.5">${i.toFixed(4)} A</div></div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800/70"><div class="text-[11px] text-slate-400">Corriente (mA)</div><div class="font-bold text-lg mt-0.5">${(i * 1000).toFixed(2)} mA</div></div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800/70"><div class="text-[11px] text-slate-400">Potencia (P)</div><div class="font-bold text-lg text-indigo-500 mt-0.5">${p.toFixed(4)} W</div></div>
+      `;
+    }
+
+    vInput?.addEventListener('input', calc);
+    rInput?.addEventListener('input', calc);
+    calc();
+  </script>
+</Layout>
