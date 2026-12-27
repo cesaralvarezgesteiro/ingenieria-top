@@ -1,0 +1,132 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const integrales = [
+  {
+    num: 1,
+    tipo: 'Inmediata (exponencial)',
+    enunciado: '$$\\int e^{3x} \\, dx$$',
+    paso: 'Ajustamos la derivada del exponente ($3$): $\\int e^{3x} \\, dx = \\frac{1}{3} \\int 3 e^{3x} \\, dx = \\frac{1}{3} e^{3x} + C$.',
+  },
+  {
+    num: 2,
+    tipo: 'Logarítmica',
+    enunciado: '$$\\int \\frac{2x}{x^2 + 5} \\, dx$$',
+    paso: 'El numerador es exactamente la derivada del denominador ($u = x^2+5,\\ du = 2x\\,dx$), así que el resultado es $\\ln|x^2 + 5| + C$.',
+  },
+  {
+    num: 3,
+    tipo: 'Trigonométrica inmediata',
+    enunciado: '$$\\int \\cos(4x) \\, dx$$',
+    paso: 'Dividimos entre la constante que multiplica a $x$: $\\frac{1}{4}\\sin(4x) + C$.',
+  },
+  {
+    num: 4,
+    tipo: 'Por partes (clásica de parcial)',
+    enunciado: '$$\\int x \\cdot e^{2x} \\, dx$$',
+    paso: 'Tomamos $u = x \\Rightarrow du = dx$ y $dv = e^{2x}dx \\Rightarrow v = \\frac{1}{2}e^{2x}$. Aplicando $uv - \\int v\\,du$: $\\frac{x}{2}e^{2x} - \\frac{1}{4}e^{2x} + C$.',
+  },
+  {
+    num: 5,
+    tipo: 'Por partes (logaritmo)',
+    enunciado: '$$\\int \\ln(x) \\, dx$$',
+    paso: 'Elegimos $u = \\ln(x) \\Rightarrow du = \\frac{1}{x}dx$ y $dv = dx \\Rightarrow v = x$. Resultado: $x\\ln(x) - x + C$.',
+  },
+  {
+    num: 6,
+    tipo: 'Por partes (trigonométrica)',
+    enunciado: '$$\\int x \\cdot \\sin(x) \\, dx$$',
+    paso: 'Con $u = x \\Rightarrow du = dx$ y $dv = \\sin(x)dx \\Rightarrow v = -\\cos(x)$: $-x\\cos(x) + \\int \\cos(x)\\,dx = -x\\cos(x) + \\sin(x) + C$.',
+  },
+  {
+    num: 7,
+    tipo: 'Cambio de variable (raíz)',
+    enunciado: '$$\\int x \\sqrt{x^2 + 1} \\, dx$$',
+    paso: 'Hacemos $t = x^2 + 1 \\Rightarrow dt = 2x\\,dx$. Queda $\\frac{1}{2}\\int t^{1/2}\\,dt = \\frac{1}{2} \\cdot \\frac{2}{3} t^{3/2} + C = \\frac{1}{3}(x^2 + 1)^{3/2} + C$.',
+  },
+  {
+    num: 8,
+    tipo: 'Identidad trigonométrica',
+    enunciado: '$$\\int \\sin^2(x) \\, dx$$',
+    paso: 'Usamos $\\sin^2(x) = \\frac{1 - \\cos(2x)}{2}$. Integrando término a término: $\\frac{x}{2} - \\frac{\\sin(2x)}{4} + C$.',
+  },
+  {
+    num: 9,
+    tipo: 'Fracciones simples',
+    enunciado: '$$\\int \\frac{1}{x^2 - 1} \\, dx$$',
+    paso: 'Descomponemos: $\\frac{1}{x^2-1} = \\frac{1}{2}\\left(\\frac{1}{x-1} - \\frac{1}{x+1}\\right)$. Integrando: $\\frac{1}{2}\\ln\\left|\\frac{x-1}{x+1}\\right| + C$.',
+  },
+  {
+    num: 10,
+    tipo: 'Integral definida (área)',
+    enunciado: '$$\\int_0^1 x^2 \\, dx$$',
+    paso: 'Calculamos la primitiva $\\left[\\frac{x^3}{3}\\right]_0^1 = \\frac{1}{3} - 0 = \\frac{1}{3}$. Recuerda comprobar siempre derivando tus integrales indefinidas.',
+  },
+];
+---
+
+<Layout
+  title="Las 10 integrales que más caen en exámenes de ingeniería (resueltas) — ingenieria.top"
+  description="Repasa las 10 integrales más repetidas en parciales y finales de Cálculo I en ingeniería, resueltas paso a paso con fórmulas KaTeX."
+  type="article"
+  image="/images/curso-calculo.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-indigo-500">10 integrales resueltas</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-indigo-500">CÁLCULO I · 7 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Las 10 integrales que más caen en exámenes de ingeniería (resueltas)
+      </h1>
+      <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">
+        Intenta resolver cada una en papel antes de desplegar la solución paso a paso.
+      </p>
+      <img
+        src="/images/curso-calculo.webp"
+        alt="Las 10 integrales que más caen en exámenes de ingeniería"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4">
+      {integrales.map((item) => (
+        <section class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-bold text-base">Integral {item.num}</h2>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">{item.tipo}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 text-center overflow-x-auto" set:html={item.enunciado} />
+          <details class="pt-1">
+            <summary class="cursor-pointer select-none text-sm font-semibold text-indigo-500 hover:text-indigo-400">
+              Ver solución paso a paso
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 leading-relaxed" set:html={item.paso} />
+          </details>
+        </section>
+      ))}
+    </div>
+
+    <div class="p-6 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-2 mt-8">
+      <h2 class="font-bold text-indigo-600 dark:text-indigo-400">Truco de examen: comprueba en 10 segundos</h2>
+      <p class="text-sm text-slate-700 dark:text-slate-300">
+        Siempre que termines una integral indefinida, <strong>deriva tu resultado</strong>. Si recuperas exactamente el integrando, tienes el ejercicio asegurado.
+      </p>
+      <p class="text-sm pt-2">
+        Sigue practicando con el <a href="/examenes/tronco-comun/calculo-1-upm-2025" class="text-indigo-500 underline font-semibold">Examen Final de Cálculo I (UPM 2025)</a>, el <a href="/cursos/calculo-diferencial-integral" class="text-indigo-500 underline font-semibold">Curso Gratis de Cálculo</a> y nuestros <a href="/formularios" class="text-indigo-500 underline font-semibold">Formularios PDF</a>.
+      </p>
+    </div>
+  </article>
+</Layout>

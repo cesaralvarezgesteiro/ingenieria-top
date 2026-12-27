@@ -4,7 +4,7 @@ Publica 1 artículo al día (o 3–4 por semana) enlazando siempre a **1 examen 
 
 | Día | Título propuesto | Enlace interno clave |
 | :--- | :--- | :--- |
-| Día 1 | Las 10 integrales que más caen en exámenes de ingeniería (resueltas) | `/examenes/tronco-comun/calculo-1-upm-2025` |
+| Día 1 | ✅ Las 10 integrales que más caen en exámenes de ingeniería (resueltas) | `/blog/10-integrales-examenes-ingenieria-resueltas` |
 | Día 2 | Cómo no suspender Termodinámica en el primer parcial | `/examenes/industrial-mecanica/termodinamica-upc-2024` |
 | Día 3 | Guía rápida de LaTeX para entregar el TFG sin pelearte con Word | `/formularios` |
 | Día 4 | Excel vs Python para prácticas de laboratorio de Física | `/cursos/python-para-ingenieria` |

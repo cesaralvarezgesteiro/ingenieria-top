@@ -3,11 +3,20 @@ import Layout from '../../layouts/Layout.astro';
 
 const posts = [
   {
+    slug: '/blog/10-integrales-examenes-ingenieria-resueltas',
+    cat: 'Cálculo I',
+    titulo: 'Las 10 integrales que más caen en exámenes de ingeniería (resueltas)',
+    lectura: '7 min lectura',
+    resumen: 'Inmediatas, por partes, cambio de variable, trigonométricas y fracciones simples con solución desplegable.',
+    image: '/images/curso-calculo.webp',
+  },
+  {
     slug: '/blog/especialidades-ingenieria-mejor-pagadas-2026',
     cat: 'Salidas Profesionales',
     titulo: 'Las 7 especialidades de ingeniería mejor pagadas en 2026',
     lectura: '5 min lectura',
     resumen: 'Análisis de demanda, salarios de entrada y perfiles más buscados en tecnología, energía e industria.',
+    image: '/images/blog-salidas-2026.webp',
   },
   {
     slug: '/blog/preparar-examen-calculo-7-dias',
@@ -15,6 +24,7 @@ const posts = [
     titulo: 'Cómo preparar un examen final de Cálculo I en 7 días',
     lectura: '6 min lectura',
     resumen: 'Plan práctico día a día por bloques: límites, derivadas, integrales y simulacro real.',
+    image: '/images/curso-calculo.webp',
   },
   {
     slug: '/blog/matlab-vs-python-ingenieria',
@@ -22,6 +32,7 @@ const posts = [
     titulo: 'MATLAB vs Python en ingeniería: cuándo usar cada uno',
     lectura: '4 min lectura',
     resumen: 'Comparativa práctica según tu rama, prácticas de laboratorio, coste de licencia y salidas laborales.',
+    image: '/images/curso-python.webp',
   },
   {
     slug: '/blog/autocad-vs-solidworks-vs-fusion360',
@@ -29,6 +40,7 @@ const posts = [
     titulo: 'AutoCAD vs SolidWorks vs Fusion 360: cuál aprender según tu ingeniería',
     lectura: '5 min lectura',
     resumen: 'Guía rápida para elegir tu herramienta CAD 2D/3D si estudias Civil, Mecánica o Industrial.',
+    image: '/images/curso-resistencia.webp',
   },
 ];
 ---
@@ -51,14 +63,14 @@ const posts = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {posts.map((post, idx) => (
+      {posts.map((post) => (
         <a
           href={post.slug}
           class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between"
         >
           <div>
             <img
-              src={idx === 0 ? '/images/blog-salidas-2026.jpg' : idx === 1 ? '/images/curso-calculo.jpg' : idx === 2 ? '/images/curso-python.jpg' : '/images/curso-resistencia.jpg'}
+              src={post.image}
               alt={post.titulo}
               loading="lazy"
               class="w-full h-44 object-cover"

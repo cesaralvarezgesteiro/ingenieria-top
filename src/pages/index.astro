@@ -169,6 +169,7 @@ const searchIndex = [
   { titulo: 'Las 7 especialidades mejor pagadas en 2026', tipo: 'Blog', url: '/blog/especialidades-ingenieria-mejor-pagadas-2026', kw: 'salidas profesionales salarios mejor pagadas empleo 2026' },
   { titulo: 'Cómo preparar un examen de Cálculo en 7 días', tipo: 'Blog', url: '/blog/preparar-examen-calculo-7-dias', kw: 'preparar examen calculo estudiar 7 dias consejos' },
   { titulo: 'AutoCAD vs SolidWorks vs Fusion 360', tipo: 'Blog', url: '/blog/autocad-vs-solidworks-vs-fusion360', kw: 'autocad solidworks fusion 360 cad 3d 2d civil mecanica' },
+  { titulo: 'Las 10 integrales que más caen en exámenes', tipo: 'Blog', url: '/blog/10-integrales-examenes-ingenieria-resueltas', kw: 'integrales resueltas calculo partes cambio variable fracciones simples' },
   { titulo: 'Todas las Ingenierías (12 ramas)', tipo: 'Directorio', url: '/carreras', kw: 'carreras todas ingenierias aeroespacial biomedica energia organizacion civil quimica' },
   { titulo: 'Rama: Tronco Común', tipo: 'Rama', url: '/examenes/tronco-comun', kw: 'tronco comun algebra fisica estadistica calculo' },
   { titulo: 'Rama: Ingeniería Civil', tipo: 'Rama', url: '/examenes/civil', kw: 'civil estructuras hormigon hidraulica geotecnia' },
@@ -257,7 +258,7 @@ const searchIndex = [
       <!-- Banner visual Hero -->
       <div class="mt-10 max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-indigo-500/10">
         <img
-          src="/images/hero-ingenieria.jpg"
+          src="/images/hero-ingenieria.webp"
           alt="Ilustración técnica de ingeniería: curvas matemáticas, circuitos y estructuras en modo oscuro"
           width="1280"
           height="720"
@@ -359,7 +360,7 @@ const searchIndex = [
         <a href={curso.href} class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
           <div>
             <img
-              src={idx === 0 ? '/images/curso-calculo.jpg' : idx === 1 ? '/images/curso-python.jpg' : '/images/curso-resistencia.jpg'}
+              src={idx === 0 ? '/images/curso-calculo.webp' : idx === 1 ? '/images/curso-python.webp' : '/images/curso-resistencia.webp'}
               alt={curso.titulo}
               loading="lazy"
               class="w-full h-36 object-cover"
@@ -441,7 +442,7 @@ const searchIndex = [
       {posts.map((post, idx) => (
         <a href={post.href} class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col">
           <img
-            src={idx === 0 ? '/images/curso-python.jpg' : idx === 1 ? '/images/blog-salidas-2026.jpg' : '/images/curso-calculo.jpg'}
+            src={idx === 0 ? '/images/curso-python.webp' : idx === 1 ? '/images/blog-salidas-2026.webp' : '/images/curso-calculo.webp'}
             alt={post.titulo}
             loading="lazy"
             class="w-full h-36 object-cover"
