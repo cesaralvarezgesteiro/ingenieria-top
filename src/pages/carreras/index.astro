@@ -21,7 +21,7 @@ const ingenierias = [
   title="Todas las Carreras de Ingeniería — ingenieria.top"
   description="Directorio completo de todas las ramas de ingeniería: asignaturas clave, salidas profesionales y exámenes resueltos."
 >
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
       <a href="/" class="hover:text-indigo-500">Inicio</a> /
       <span class="text-indigo-500">Todas las Ingenierías</span>
@@ -34,7 +34,7 @@ const ingenierias = [
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
       {ingenierias.map((ing) => (
         <a
           href={ing.href}

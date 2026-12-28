@@ -10,7 +10,7 @@ const latam = universidades.filter((u) => u.pais === 'Latinoamérica');
   title="Universidades y Escuelas Técnicas — ingenieria.top"
   description="Exámenes resueltos, cursos gratis y recursos organizados por universidad y escuela técnica en España y Latinoamérica."
 >
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
       <a href="/" class="hover:text-indigo-500">Inicio</a> /
       <span class="text-indigo-500">Universidades</span>
@@ -28,7 +28,7 @@ const latam = universidades.filter((u) => u.pais === 'Latinoamérica');
     <!-- España -->
     <div class="mb-12">
       <h2 class="text-2xl font-bold mb-5">🇪🇸 España</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <a
           href="/universidades/uvigo-teleco"
           class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-sky-500/40 hover:border-sky-500 transition"
@@ -54,7 +54,7 @@ const latam = universidades.filter((u) => u.pais === 'Latinoamérica');
     <!-- Latinoamérica -->
     <div>
       <h2 class="text-2xl font-bold mb-5">🌎 Latinoamérica</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {latam.map((u) => (
           <a
             href={`/universidades/${u.slug}`}
