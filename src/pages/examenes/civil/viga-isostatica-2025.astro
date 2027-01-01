@@ -1,0 +1,57 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Examen Resuelto: Viga Isostática y Flexión (Ingeniería Civil) | ingenieria.top"
+  description="Ejercicio de examen resuelto paso a paso para Ingeniería Civil: reacciones en apoyos, momento flector máximo y tensión máxima por Navier."
+  type="article"
+  image="/images/curso-resistencia.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/examenes/civil" class="hover:text-indigo-500">Ingeniería Civil</a> /
+        <span class="text-rose-500">Viga Isostática</span>
+      </nav>
+
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="text-xs font-mono text-rose-500">INGENIERÍA CIVIL · ESTRUCTURAS</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+          Examen Resuelto: Viga Simplemente Apoyada y Flexión
+        </h1>
+        <img src="/images/curso-resistencia.webp" alt="Viga isostática y diagramas de esfuerzos" class="mt-5 w-full h-52 object-cover rounded-2xl border border-slate-200 dark:border-slate-800" />
+      </header>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3" is:raw>
+        <h2 class="text-lg font-bold">Problema: Reacciones y momento flector máximo</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Una viga simplemente apoyada de longitud $L = 6\ \text{m}$ soporta una carga puntual centrada $P = 20\ \text{kN}$ en $x = 3\ \text{m}$. Calcula las reacciones en los apoyos ($R_A$, $R_B$) y el momento flector máximo $M_{\max}$.
+        </p>
+        <details open>
+          <summary class="cursor-pointer text-sm font-semibold text-rose-500">Ver solución paso a paso</summary>
+          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+            <p>Por simetría y equilibrio vertical ($\sum F_y = 0$): $R_A = R_B = \frac{P}{2} = \frac{20}{2} = 10\ \text{kN}$.</p>
+            <p>El momento flector máximo ocurre en el centro ($x = L/2 = 3\ \text{m}$):</p>
+            <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 text-center overflow-x-auto">
+              $$M_{\max} = \frac{P \cdot L}{4} = \frac{20 \cdot 6}{4} = 30\ \text{kN}\cdot\text{m}$$
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <p class="text-sm">
+        Repasa el trazado completo en <a href="/blog/diagramas-cortantes-flectores-5-pasos" class="text-rose-500 underline font-semibold">Cómo dibujar diagramas de cortantes y flectores en 5 pasos</a> y el <a href="/cursos/resistencia-de-materiales" class="text-rose-500 underline font-semibold">Curso de Resistencia de Materiales</a>.
+      </p>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,57 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Examen Resuelto: Balances de Materia en Estado Estacionario (Química) | ingenieria.top"
+  description="Problema tipo resuelto paso a paso de Balances de Materia sin reacción química: mezclador en estado estacionario y fracciones másicas."
+  type="article"
+  image="/images/curso-resistencia.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/examenes/quimica-materiales" class="hover:text-indigo-500">Química y Materiales</a> /
+        <span class="text-purple-500">Balances de Materia</span>
+      </nav>
+
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="text-xs font-mono text-purple-500">INGENIERÍA QUÍMICA · BALANCES</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+          Examen Resuelto: Balances de Materia (Mezclador Estacionario)
+        </h1>
+        <img src="/images/curso-resistencia.webp" alt="Balances de Materia en Ingeniería Química" class="mt-5 w-full h-52 object-cover rounded-2xl border border-slate-200 dark:border-slate-800" />
+      </header>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3" is:raw>
+        <h2 class="text-lg font-bold">Problema: Mezcla de dos corrientes de disolución salina</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Se mezclan en estado estacionario $F_1 = 100\ \text{kg/h}$ de una disolución al $10\%$ en masa de sal con $F_2 = 150\ \text{kg/h}$ de otra disolución al $30\%$ en masa. Calcula el caudal total de salida $F_3$ y su fracción másica $w_3$.
+        </p>
+        <details open>
+          <summary class="cursor-pointer text-sm font-semibold text-purple-500">Ver solución paso a paso</summary>
+          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+            <p><strong>1. Balance global:</strong> $F_3 = F_1 + F_2 = 100 + 150 = 250\ \text{kg/h}$.</p>
+            <p><strong>2. Balance de sal:</strong> $F_1 w_1 + F_2 w_2 = F_3 w_3 \implies 100(0{,}10) + 150(0{,}30) = 250 \cdot w_3$.</p>
+            <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 text-center overflow-x-auto">
+              $$w_3 = \frac{10 + 45}{250} = \frac{55}{250} = 0{,}22 \quad (22\%)$$
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <p class="text-sm">
+        Complementa tu estudio con el <a href="/examenes/industrial-mecanica/termodinamica-upc-2024" class="text-purple-500 underline font-semibold">Parcial de Termodinámica</a> y el <a href="/herramientas/conversor-energia-potencia" class="text-purple-500 underline font-semibold">Conversor de Energía y Potencia</a>.
+      </p>
+    </div>
+  </article>
+</Layout>

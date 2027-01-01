@@ -3,33 +3,33 @@ import Layout from '../../layouts/Layout.astro';
 import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const asignaturas = [
-  { nombre: 'AnÃ¡lisis de Estructuras', desc: 'Estructuras isostÃ¡ticas e hiperestÃ¡ticas, mÃ©todo matricial.', examenes: 15, href: '/cursos/resistencia-de-materiales' },
-  { nombre: 'HormigÃ³n Armado', desc: 'CÃ¡lculo de secciones, flexiÃ³n, cortante y armado.', examenes: 12, href: '/cursos/resistencia-de-materiales' },
-  { nombre: 'HidrÃ¡ulica e HidrologÃ­a', desc: 'Canales abiertos, redes de tuberÃ­as y avenidas.', examenes: 10, href: '/herramientas' },
+  { nombre: 'Análisis de Estructuras', desc: 'Estructuras isostáticas e hiperestáticas, método matricial.', examenes: 15, href: '/examenes/civil/viga-isostatica-2025' },
+  { nombre: 'Hormigón Armado', desc: 'Cálculo de secciones, flexión, cortante y armado.', examenes: 12, href: '/cursos/resistencia-de-materiales' },
+  { nombre: 'Hidráulica e Hidrología', desc: 'Canales abiertos, redes de tuberías y avenidas.', examenes: 10, href: '/herramientas/conversor-presion' },
   { nombre: 'Geotecnia y Cimientos', desc: 'Empujes de tierras, zapatas y estabilidad de taludes.', examenes: 8, href: '/blog/autocad-vs-solidworks-vs-fusion360' },
 ];
 ---
 
 <Layout
-  title="ExÃ¡menes Resueltos de IngenierÃ­a Civil â€” ingenieria.top"
-  description="ExÃ¡menes resueltos de Estructuras, HormigÃ³n Armado, HidrÃ¡ulica y Geotecnia."
+  title="Exámenes Resueltos de Ingeniería Civil — ingenieria.top"
+  description="Exámenes resueltos de Estructuras, Hormigón Armado, Hidráulica y Geotecnia."
 >
   <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
       <a href="/" class="hover:text-indigo-500">Inicio</a> /
-      <span>ExÃ¡menes</span> /
-      <span class="text-rose-500">IngenierÃ­a Civil</span>
+      <span>Exámenes</span> /
+      <span class="text-rose-500">Ingeniería Civil</span>
     </nav>
     <div class="max-w-3xl mb-10">
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">ExÃ¡menes Resueltos de IngenierÃ­a Civil</h1>
-      <p class="text-slate-600 dark:text-slate-400">Problemas de estructuras, hormigÃ³n, hidrÃ¡ulica y geotecnia paso a paso.</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Exámenes Resueltos de Ingeniería Civil</h1>
+      <p class="text-slate-600 dark:text-slate-400">Problemas de estructuras, hormigón, hidráulica y geotecnia paso a paso.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {asignaturas.map((asig) => (
         <a href={asig.href} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-rose-500/10 text-rose-400">{asig.examenes} exÃ¡menes</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-rose-500/10 text-rose-400">{asig.examenes} exámenes</span>
           </div>
           <p class="text-sm text-slate-500 dark:text-slate-400">{asig.desc}</p>
         </a>
@@ -37,18 +37,18 @@ const asignaturas = [
     </div>
 
     <CategorySeoBlock
-      categoryName="IngenierÃ­a Civil"
+      categoryName="Ingeniería Civil"
       categoryPath="/examenes/civil"
       seoTitle="Base estructural y software imprescindible"
-      seoText="Para avanzar con seguridad en HormigÃ³n Armado y Estructuras necesitas dominar primero equilibrio, diagramas de momentos flectores y la fÃ³rmula de Navier."
+      seoText="Para avanzar con seguridad en Hormigón Armado y Estructuras necesitas dominar primero equilibrio, diagramas de momentos flectores y la fórmula de Navier."
       relatedLinks={[
+        { label: 'Examen Viga Isostática', href: '/examenes/civil/viga-isostatica-2025' },
         { label: 'Resistencia de Materiales', href: '/cursos/resistencia-de-materiales' },
         { label: 'AutoCAD vs SolidWorks', href: '/blog/autocad-vs-solidworks-vs-fusion360' },
-        { label: 'Formularios PDF', href: '/formularios' },
       ]}
       faqs={[
-        { q: 'Â¿QuÃ© software CAD se usa mÃ¡s en IngenierÃ­a Civil?', a: 'AutoCAD sigue siendo el estÃ¡ndar para planos 2D y documentaciÃ³n de obra, junto con herramientas BIM como Revit.' },
-        { q: 'Â¿Por dÃ³nde empezar con estructuras?', a: 'Comienza por el curso de Resistencia de Materiales: tensiÃ³n normal, ley de Hooke y flexiÃ³n pura.' },
+        { q: '¿Qué software CAD se usa más en Ingeniería Civil?', a: 'AutoCAD sigue siendo el estándar para planos 2D y documentación de obra, junto con herramientas BIM como Revit.' },
+        { q: '¿Por dónde empezar con estructuras?', a: 'Comienza por el examen de viga isostática y el curso de Resistencia de Materiales: tensión normal, ley de Hooke y flexión pura.' },
       ]}
     />
   </section>
