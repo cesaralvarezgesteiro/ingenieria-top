@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
+---
+
+<Layout
+  title="Calculadora de Frecuencia de Nyquist y Aliasing Online — ingenieria.top"
+  description="Calcula la frecuencia mínima de muestreo de Nyquist (fs ≥ 2·fmax), el periodo de muestreo Ts y comprueba si hay aliasing en Señales y Sistemas."
+  image="/images/uvigo-teleco.webp"
+>
+  <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/herramientas" class="hover:text-indigo-500">Herramientas</a> /
+      <span class="text-sky-500">Frecuencia de Nyquist</span>
+    </nav>
+
+    <div class="max-w-4xl">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Calculadora de Frecuencia de Nyquist</h1>
+      <p class="text-slate-600 dark:text-slate-400 mb-8">
+        Introduce la frecuencia máxima de tu señal para obtener la frecuencia mínima de muestreo (fs), el periodo de muestreo (Ts) y verificar si tu muestreo produce aliasing.
+      </p>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="nyq-fmax" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Frecuencia máxima fmax (Hz)</label>
+            <input id="nyq-fmax" type="number" step="any" value="300" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-mono" />
+          </div>
+          <div>
+            <label for="nyq-fs" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Tu frecuencia de muestreo fs (Hz, opcional)</label>
+            <input id="nyq-fs" type="number" step="any" value="800" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-mono" />
+          </div>
+        </div>
+
+        <div id="nyq-out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-sm"></div>
+        <div id="nyq-status" class="p-4 rounded-xl text-sm font-medium"></div>
+      </div>
+
+      <CategorySeoBlock
+        categoryName="Frecuencia de Nyquist"
+        categoryPath="/herramientas/frecuencia-nyquist"
+        seoTitle="Teorema de muestreo de Nyquist-Shannon"
+        seoText="Para reconstruir una señal analógica sin pérdida ni solapamiento espectral (aliasing), la frecuencia de muestreo debe cumplir fs ≥ 2·fmax."
+        relatedLinks={[
+          { label: 'Examen Señales 2025', href: '/examenes/telecomunicaciones/senales-sistemas-2025' },
+          { label: 'Guía Nyquist y aliasing', href: '/blog/teorema-muestreo-nyquist-aliasing' },
+          { label: 'EET UVigo Teleco', href: '/universidades/uvigo-teleco' },
+        ]}
+        faqs={[
+          { q: '¿Qué ocurre si muestreo con fs < 2·fmax?', a: 'Aparece aliasing: las componentes de alta frecuencia se pliegan y se confunden con frecuencias más bajas.' },
+          { q: '¿Cómo se calcula el periodo de muestreo Ts?', a: 'Ts = 1 / fs. Si fs = 600 Hz, el periodo de muestreo es 1,667 ms.' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <script>
+    const fmaxEl = document.getElementById('nyq-fmax') as HTMLInputElement;
+    const fsEl = document.getElementById('nyq-fs') as HTMLInputElement;
+    const out = document.getElementById('nyq-out');
+    const status = document.getElementById('nyq-status');
+
+    function calc() {
+      const fmax = Math.max(0, parseFloat(fmaxEl.value) || 0);
+      const fsMin = 2 * fmax;
+      const tsMaxMs = fsMin > 0 ? (1 / fsMin) * 1000 : 0;
+      const fsUser = parseFloat(fsEl.value) || 0;
+
+      if (out) {
+        out.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950"><div class="text-[11px] text-slate-400">fs mínima (Nyquist)</div><div class="font-bold text-lg text-sky-500 mt-0.5">${fsMin.toLocaleString('es-ES')} Hz</div></div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950"><div class="text-[11px] text-slate-400">Ts máximo</div><div class="font-bold text-lg mt-0.5">${tsMaxMs.toFixed(4)} ms</div></div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950"><div class="text-[11px] text-slate-400">Frec. Nyquist (fs/2)</div><div class="font-bold text-lg text-indigo-500 mt-0.5">${(fsUser / 2).toLocaleString('es-ES')} Hz</div></div>
+        `;
+      }
+
+      if (status) {
+        if (fsUser <= 0) {
+          status.className = 'p-4 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-900 text-slate-500';
+          status.textContent = 'Introduce tu fs para comprobar si hay aliasing.';
+        } else if (fsUser >= fsMin) {
+          status.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20';
+          status.textContent = `Sin aliasing: tu frecuencia de muestreo (${fsUser} Hz) cumple fs ≥ 2·fmax (${fsMin} Hz).`;
+        } else {
+          status.className = 'p-4 rounded-xl text-sm font-medium bg-rose-500/10 text-rose-500 border border-rose-500/20';
+          status.textContent = `Hay aliasing: ${fsUser} Hz es menor que la tasa de Nyquist (${fsMin} Hz).`;
+        }
+      }
+    }
+
+    fmaxEl?.addEventListener('input', calc);
+    fsEl?.addEventListener('input', calc);
+    calc();
+  </script>
+</Layout>

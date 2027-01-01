@@ -1,0 +1,130 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
+---
+
+<Layout
+  title="Conversor de Energía y Potencia: J, kJ, kcal, kWh, W, kW, CV, HP — ingenieria.top"
+  description="Convierte unidades de energía (J, kJ, kcal, kWh) y potencia (W, kW, CV, HP) al instante para problemas de Termodinámica y Máquinas."
+  image="/images/curso-resistencia.webp"
+>
+  <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/herramientas" class="hover:text-indigo-500">Herramientas</a> /
+      <span class="text-amber-500">Energía y Potencia</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Conversor de Energía y Potencia</h1>
+    <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-3xl">
+      Pasa al instante entre Julios, kJ, kcal y kWh (energía) o entre vatios, kW, CV y HP (potencia).
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Energía -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-5">
+        <h2 class="text-xl font-bold text-amber-500">Energía</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="e-val" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Valor</label>
+            <input id="e-val" type="number" step="any" value="1" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono" />
+          </div>
+          <div>
+            <label for="e-unit" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Unidad</label>
+            <select id="e-unit" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono">
+              <option value="3600000">kWh</option>
+              <option value="1000">kJ</option>
+              <option value="1">J</option>
+              <option value="4184">kcal</option>
+            </select>
+          </div>
+        </div>
+        <div id="e-out" class="grid grid-cols-2 gap-3 font-mono text-sm"></div>
+      </div>
+
+      <!-- Potencia -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-5">
+        <h2 class="text-xl font-bold text-indigo-500">Potencia</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="pw-val" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Valor</label>
+            <input id="pw-val" type="number" step="any" value="100" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono" />
+          </div>
+          <div>
+            <label for="pw-unit" class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Unidad</label>
+            <select id="pw-unit" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono">
+              <option value="735.49875">CV (Caballo vapor)</option>
+              <option value="745.69987">HP (Horsepower)</option>
+              <option value="1000">kW</option>
+              <option value="1">W</option>
+            </select>
+          </div>
+        </div>
+        <div id="pw-out" class="grid grid-cols-2 gap-3 font-mono text-sm"></div>
+      </div>
+    </div>
+
+    <CategorySeoBlock
+      categoryName="Conversor de Energía y Potencia"
+      categoryPath="/herramientas/conversor-energia-potencia"
+      seoTitle="Equivalencias clave para Termodinámica y Motores"
+      seoText="1 kWh = 3 600 kJ. 1 kcal = 4,184 kJ. En automoción e industria: 1 CV = 735,5 W y 1 HP = 745,7 W."
+      relatedLinks={[
+        { label: 'Conversor de Presión', href: '/herramientas/conversor-presion' },
+        { label: 'Termodinámica UPC', href: '/examenes/industrial-mecanica/termodinamica-upc-2024' },
+        { label: 'Más calculadoras', href: '/herramientas' },
+      ]}
+      faqs={[
+        { q: '¿Cuál es la diferencia entre CV y HP?', a: '1 CV (métrico) equivale a 735,5 W, mientras que 1 HP (mecánico/imperial) equivale a 745,7 W.' },
+        { q: '¿Cuántos Julios son 1 kWh?', a: 'Exactamente 3 600 000 J (3,6 MJ o 3 600 kJ).' },
+      ]}
+    />
+  </section>
+
+  <script>
+    const eVal = document.getElementById('e-val') as HTMLInputElement;
+    const eUnit = document.getElementById('e-unit') as HTMLSelectElement;
+    const eOut = document.getElementById('e-out');
+
+    function calcE() {
+      const j = (parseFloat(eVal.value) || 0) * parseFloat(eUnit.value);
+      const items = [
+        ['J', j.toLocaleString('es-ES', { maximumFractionDigits: 2 })],
+        ['kJ', (j / 1000).toLocaleString('es-ES', { maximumFractionDigits: 4 })],
+        ['kcal', (j / 4184).toLocaleString('es-ES', { maximumFractionDigits: 4 })],
+        ['kWh', (j / 3600000).toLocaleString('es-ES', { maximumFractionDigits: 6 })],
+      ];
+      if (eOut) {
+        eOut.innerHTML = items
+          .map(([l, v]) => `<div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950"><div class="text-[11px] text-slate-400">${l}</div><div class="font-bold mt-0.5">${v}</div></div>`)
+          .join('');
+      }
+    }
+
+    const pwVal = document.getElementById('pw-val') as HTMLInputElement;
+    const pwUnit = document.getElementById('pw-unit') as HTMLSelectElement;
+    const pwOut = document.getElementById('pw-out');
+
+    function calcPw() {
+      const w = (parseFloat(pwVal.value) || 0) * parseFloat(pwUnit.value);
+      const items = [
+        ['W', w.toLocaleString('es-ES', { maximumFractionDigits: 2 })],
+        ['kW', (w / 1000).toLocaleString('es-ES', { maximumFractionDigits: 4 })],
+        ['CV', (w / 735.49875).toLocaleString('es-ES', { maximumFractionDigits: 3 })],
+        ['HP', (w / 745.69987).toLocaleString('es-ES', { maximumFractionDigits: 3 })],
+      ];
+      if (pwOut) {
+        pwOut.innerHTML = items
+          .map(([l, v]) => `<div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950"><div class="text-[11px] text-slate-400">${l}</div><div class="font-bold mt-0.5">${v}</div></div>`)
+          .join('');
+      }
+    }
+
+    eVal?.addEventListener('input', calcE);
+    eUnit?.addEventListener('change', calcE);
+    pwVal?.addEventListener('input', calcPw);
+    pwUnit?.addEventListener('change', calcPw);
+    calcE();
+    calcPw();
+  </script>
+</Layout>
