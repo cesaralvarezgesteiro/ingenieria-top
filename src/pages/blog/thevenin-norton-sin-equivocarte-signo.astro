@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Cómo resolver circuitos por Thévenin y Norton sin equivocarte de signo — ingenieria.top"
+  description="Método paso a paso para calcular Vth, Rth e In en cualquier circuito lineal con resistencias y fuentes independientes sin errores de signo."
+  type="article"
+  image="/images/examen-circuitos.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-emerald-500">Thévenin y Norton</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-emerald-500">CIRCUITOS · 5 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Cómo resolver circuitos por Thévenin y Norton sin equivocarte de signo
+      </h1>
+      <img
+        src="/images/examen-circuitos.webp"
+        alt="Cómo resolver circuitos por Thévenin y Norton"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        El 90% de los fallos en exámenes de Teoría de Circuitos al calcular el equivalente de <strong>Thévenin</strong> o <strong>Norton</strong> ocurren por marcar mal los terminales <code>A</code> y <code>B</code>. Sigue este orden fijo en cada ejercicio:
+      </p>
+
+      <ol class="list-decimal pl-5 space-y-3" is:raw>
+        <li><strong>Desconecta la carga y marca <code>A (+)</code> y <code>B (-)</code>:</strong> Así siempre sabrás que $V_{th} = V_A - V_B$ y nunca invertirás la polaridad.</li>
+        <li><strong>Calcula $V_{th}$ en circuito abierto:</strong> Por los terminales <code>A</code> y <code>B</code> no sale corriente; resuelve por divisor de tensión o nodos.</li>
+        <li><strong>Anula fuentes independientes para $R_{th}$:</strong> Las fuentes de <strong>tensión</strong> se cortocircuitan ($V = 0$); las fuentes de <strong>corriente</strong> se abren ($I = 0$).</li>
+        <li><strong>Convierte a Norton al instante:</strong> $I_N = \frac{V_{th}}{R_{th}}$ (con la flecha entrando hacia el terminal <code>A</code>) y la resistencia $R_N = R_{th}$ en paralelo.</li>
+      </ol>
+
+      <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 mt-6">
+        <p class="text-sm font-medium">
+          Practica con el <a href="/examenes/electrica-electronica/circuitos-uc3m-2024" class="text-emerald-500 underline font-semibold">Parcial de Circuitos Resuelto (UC3M 2024)</a> y comprueba tus valores con la <a href="/herramientas/divisor-de-tension" class="text-emerald-500 underline font-semibold">Calculadora de Divisor de Tensión y Thévenin</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

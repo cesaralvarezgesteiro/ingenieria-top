@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Excel vs Python para prácticas de laboratorio de Física — ingenieria.top"
+  description="Comparativa práctica entre Excel y Python (NumPy, SciPy, Matplotlib) para regresión lineal, propagación de errores y gráficas de laboratorio."
+  type="article"
+  image="/images/curso-python.webp"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-indigo-500">Excel vs Python</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-indigo-500">FÍSICA Y SOFTWARE · 5 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Excel vs Python para prácticas de laboratorio de Física
+      </h1>
+      <img
+        src="/images/curso-python.webp"
+        alt="Excel vs Python para prácticas de laboratorio de Física"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        En las prácticas de laboratorio de Física I y II siempre toca lo mismo: tablas de medidas, incertidumbres, ajuste por mínimos cuadrados y una gráfica limpia para el informe. ¿Conviene usar <strong>Excel</strong> o dar el salto a <strong>Python</strong>?
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">Cuándo gana Excel</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Prácticas muy cortas (10 datos):</strong> Si solo necesitas una media, desviación típica y una recta de tendencia en 5 minutos, Excel es inmediato.</li>
+        <li><strong>Entrega compartida:</strong> Si tu compañero de laboratorio no programa, una hoja <code>.xlsx</code> evita fricciones.</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">Cuándo arrasa Python</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Reproducibilidad total:</strong> Cuando repites una medida mal tomada, solo cambias el número en el array y vuelves a ejecutar el script.</li>
+        <li><strong>Gráficas de calidad publicación (LaTeX):</strong> Con <code>Matplotlib</code> y barras de error (<code>plt.errorbar</code>) obtienes PDFs vectoriales nítidos.</li>
+        <li><strong>Ajustes no lineales:</strong> Con <code>scipy.optimize.curve_fit</code> ajustas exponenciales, amortiguamientos o senoides en 3 líneas.</li>
+      </ul>
+
+      <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`import numpy as np
+
+x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+y = np.array([2.1, 4.0, 5.9, 8.2, 9.8])
+
+m, b = np.polyfit(x, y, 1)
+print(f"Pendiente: {m:.3f} | Ordenada: {b:.3f}")`}</code></pre>
+
+      <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 mt-6">
+        <p class="text-sm font-medium">
+          Aprende las bases en el <a href="/cursos/python-para-ingenieria" class="text-indigo-500 underline font-semibold">Curso Gratis de Python para Ingeniería</a> y exporta tus informes con la <a href="/blog/guia-rapida-latex-tfg-ingenieria" class="text-indigo-500 underline font-semibold">Guía rápida de LaTeX</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

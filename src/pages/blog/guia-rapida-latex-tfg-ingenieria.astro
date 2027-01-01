@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Guía rápida de LaTeX para entregar el TFG sin pelearte con Word — ingenieria.top"
+  description="Plantilla mínima en LaTeX (Overleaf) para tu TFG de ingeniería: ecuaciones numeradas, tablas limpias, figuras y bibliografía automática con BibTeX."
+  type="article"
+  image="/images/hero-ingenieria.webp"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-indigo-500">Guía rápida de LaTeX</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-indigo-500">TFG Y SOFTWARE · 5 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Guía rápida de LaTeX para entregar el TFG sin pelearte con Word
+      </h1>
+      <img
+        src="/images/hero-ingenieria.webp"
+        alt="Guía rápida de LaTeX para entregar el TFG de ingeniería"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        Cuando una memoria de ingeniería pasa de 40 páginas con ecuaciones, tablas y referencias cruzadas, Word empieza a descuadrar imágenes y numeraciones. <strong>LaTeX</strong> (especialmente desde <strong>Overleaf</strong>, sin instalar nada) te da un PDF impecable desde el primer día.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">1. Plantilla mínima lista para copiar</h2>
+      <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`\\documentclass[11pt,a4paper]{report}
+\\usepackage[spanish]{babel}
+\\usepackage[utf8]{inputenc}
+\\usepackage{amsmath, amssymb}
+\\usepackage{graphicx}
+\\usepackage{hyperref}
+
+\\title{Título de tu TFG}
+\\author{Tu Nombre}
+\\date{\\today}
+
+\\begin{document}
+\\maketitle
+\\tableofcontents
+
+\\chapter{Introducción}
+Escribe aquí tu texto con \\textbf{negrita} y referencias.
+
+\\end{document}`}</code></pre>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">2. Ecuaciones numeradas y referencias</h2>
+      <p>Usa <code>\label</code> y <code>\ref</code> para no renumerar ecuaciones a mano:</p>
+      <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`\\begin{equation}
+  \\eta = 1 - \\frac{T_F}{T_C}
+  \\label{eq:carnot}
+\\end{equation}
+
+Según la ecuación~(\\ref{eq:carnot}), el rendimiento depende de la temperatura en Kelvin.`}</code></pre>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">3. Figuras y tablas sin descuadres</h2>
+      <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`\\begin{figure}[h!]
+  \\centering
+  \\includegraphics[width=0.75\\textwidth]{grafica.png}
+  \\caption{Respuesta temporal del sistema.}
+  \\label{fig:respuesta}
+\\end{figure}`}</code></pre>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">4. Bibliografía automática con BibTeX</h2>
+      <p>
+        Guarda tus fuentes en un archivo <code>referencias.bib</code> y cítalas con <code>\cite&#123;clave&#125;</code>. Al final del documento añade <code>\bibliographystyle&#123;IEEEtran&#125;</code> y <code>\bibliography&#123;referencias&#125;</code>.
+      </p>
+
+      <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 mt-6 space-y-2">
+        <p class="text-sm font-medium">
+          Ahorra aún más tiempo combinando LaTeX con <a href="/blog/opencode-ia-programacion-tfg-ingenieria" class="text-indigo-500 underline font-semibold">OpenCode e IA para prácticas y TFG</a>, nuestro <a href="/cursos/python-para-ingenieria" class="text-indigo-500 underline font-semibold">curso gratis de Python</a> y los <a href="/formularios" class="text-indigo-500 underline font-semibold">Formularios PDF</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

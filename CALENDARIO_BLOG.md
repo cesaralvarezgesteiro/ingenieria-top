@@ -6,10 +6,10 @@ Publica 1 artículo al día (o 3–4 por semana) enlazando siempre a **1 examen 
 | :--- | :--- | :--- |
 | Día 1 | ✅ Las 10 integrales que más caen en exámenes de ingeniería (resueltas) | `/blog/10-integrales-examenes-ingenieria-resueltas` |
 | Día 2 | ✅ Cómo no suspender Termodinámica en el primer parcial | `/blog/como-no-suspender-termodinamica-primer-parcial` |
-| Día 3 | Guía rápida de LaTeX para entregar el TFG sin pelearte con Word | `/formularios` |
-| Día 4 | Excel vs Python para prácticas de laboratorio de Física | `/cursos/python-para-ingenieria` |
-| Día 5 | Ingeniería Industrial vs Mecánica vs Electrónica: diferencias reales | `/carreras` |
-| Día 6 | Cómo resolver circuitos por Thévenin y Norton sin equivocarte de signo | `/examenes/electrica-electronica/circuitos-uc3m-2024` |
+| Día 3 | ✅ Guía rápida de LaTeX para entregar el TFG sin pelearte con Word | `/blog/guia-rapida-latex-tfg-ingenieria` |
+| Día 4 | ✅ Excel vs Python para prácticas de laboratorio de Física | `/blog/excel-vs-python-practicas-fisica` |
+| Día 5 | ✅ Ingeniería Industrial vs Mecánica vs Electrónica: diferencias reales | `/blog/industrial-vs-mecanica-vs-electronica` |
+| Día 6 | ✅ Cómo resolver circuitos por Thévenin y Norton sin equivocarte de signo | `/blog/thevenin-norton-sin-equivocarte-signo` |
 | Día 7 | Notación Big-O explicada para principiantes (con ejemplos en Python) | `/examenes/informatica/estructuras-datos-2025` |
 | Día 8 | Teorema de muestreo de Nyquist y aliasing explicado fácil | `/examenes/telecomunicaciones/senales-sistemas-2025` |
 | Día 9 | Cómo dibujar diagramas de cortantes y flectores en 5 pasos | `/cursos/resistencia-de-materiales` |
