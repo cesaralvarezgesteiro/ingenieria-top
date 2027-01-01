@@ -3,8 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Formularios y Chuletas de Ingeniería PDF — ingenieria.top"
-  description="Formularios resumidos de Cálculo, Derivadas, Integrales, Transformadas de Laplace y Termodinámica listos para imprimir en PDF."
+  title="Formularios y Chuletas de Ingeniería PDF (Cálculo, Laplace, Fourier, Constantes) — ingenieria.top"
+  description="Formularios resumidos de Derivadas, Integrales, Transformadas de Laplace y Fourier, Termodinámica, Circuitos y Constantes Físicas listos para imprimir en PDF."
 >
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -24,34 +24,100 @@ import Layout from '../../layouts/Layout.astro';
       <div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Formularios y Chuletas</h1>
         <p class="text-slate-600 dark:text-slate-400">
-          Resúmenes esenciales listos para consultar o guardar como PDF desde tu navegador.
+          Resúmenes esenciales de 1 página para Cálculo, Teleco, Termodinámica y Física. Listos para consultar o guardar como PDF.
         </p>
       </div>
       <button
         onclick="window.print()"
-        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition shrink-0"
+        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition shrink-0 print:hidden"
       >
         🖨️ Imprimir / Guardar PDF
       </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <!-- Derivadas e Integrales -->
       <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
         <h2 class="text-lg font-bold text-indigo-500">Derivadas e Integrales Clave</h2>
-        <div class="text-sm space-y-2" is:raw>
+        <div class="text-sm space-y-2.5 overflow-x-auto" is:raw>
           <p>$(e^u)' = u' e^u \qquad (\ln u)' = \frac{u'}{u}$</p>
-          <p>$\int x^n dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$</p>
+          <p>$[\sin(u)]' = u'\cos(u) \qquad [\cos(u)]' = -u'\sin(u)$</p>
+          <p>$\int x^n \, dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$</p>
           <p>$\int u \, dv = u v - \int v \, du$</p>
+          <p>$\int \frac{u'}{u} \, dx = \ln|u| + C$</p>
         </div>
       </div>
 
+      <!-- Transformada de Laplace -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-lg font-bold text-sky-500">Transformadas de Laplace</h2>
+        <div class="text-sm space-y-2.5 overflow-x-auto" is:raw>
+          <p>$\mathcal{L}\{\delta(t)\} = 1 \qquad \mathcal{L}\{u(t)\} = \frac{1}{s}$</p>
+          <p>$\mathcal{L}\{t^n\} = \frac{n!}{s^{n+1}} \qquad \mathcal{L}\{e^{-at}\} = \frac{1}{s + a}$</p>
+          <p>$\mathcal{L}\{\sin(\omega t)\} = \frac{\omega}{s^2 + \omega^2}$</p>
+          <p>$\mathcal{L}\{\cos(\omega t)\} = \frac{s}{s^2 + \omega^2}$</p>
+          <p>$\mathcal{L}\{f'(t)\} = sF(s) - f(0^-)$</p>
+        </div>
+      </div>
+
+      <!-- Transformada de Fourier -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-lg font-bold text-cyan-500">Fourier y Señales (Teleco)</h2>
+        <div class="text-sm space-y-2.5 overflow-x-auto" is:raw>
+          <p>$X(\omega) = \int_{-\infty}^{\infty} x(t) e^{-j\omega t} \, dt$</p>
+          <p>$x(t - t_0) \leftrightarrow X(\omega) e^{-j\omega t_0}$</p>
+          <p>$x(t) e^{j\omega_0 t} \leftrightarrow X(\omega - \omega_0)$</p>
+          <p>$\delta(t) \leftrightarrow 1 \qquad 1 \leftrightarrow 2\pi\delta(\omega)$</p>
+          <p>Nyquist: $f_s \ge 2 f_{\max}$</p>
+        </div>
+      </div>
+
+      <!-- Termodinámica -->
       <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
         <h2 class="text-lg font-bold text-amber-500">Termodinámica Básica</h2>
-        <div class="text-sm space-y-2" is:raw>
+        <div class="text-sm space-y-2.5 overflow-x-auto" is:raw>
           <p>Gas ideal: $P \cdot V = n \cdot R \cdot T$</p>
           <p>Primer principio: $\Delta U = Q - W$</p>
+          <p>Trabajo isotérmico: $W = nRT \ln(V_2/V_1)$</p>
           <p>Rendimiento Carnot: $\eta = 1 - \frac{T_F}{T_C}$</p>
+          <p>$T(\text{K}) = T(^\circ\text{C}) + 273{,}15$</p>
         </div>
+      </div>
+
+      <!-- Circuitos -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-lg font-bold text-emerald-500">Circuitos y Electromagnetismo</h2>
+        <div class="text-sm space-y-2.5 overflow-x-auto" is:raw>
+          <p>Ley de Ohm: $V = I \cdot R \qquad P = V \cdot I = \frac{V^2}{R}$</p>
+          <p>Divisor: $V_{out} = V_{in}\frac{R_2}{R_1 + R_2}$</p>
+          <p>Impedancias: $Z_L = j\omega L \qquad Z_C = \frac{1}{j\omega C}$</p>
+          <p>Thévenin-Norton: $I_N = \frac{V_{th}}{R_{th}}, \quad R_N = R_{th}$</p>
+          <p>Potencia máx.: $P_{\max} = \frac{V_{th}^2}{4 R_{th}}$</p>
+        </div>
+      </div>
+
+      <!-- Constantes Físicas -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h2 class="text-lg font-bold text-purple-500">Constantes Físicas (SI)</h2>
+        <div class="text-xs font-mono space-y-2 text-slate-700 dark:text-slate-300">
+          <div class="flex justify-between gap-2"><span>Velocidad luz (c):</span><span>3,00 × 10⁸ m/s</span></div>
+          <div class="flex justify-between gap-2"><span>Planck (h):</span><span>6,626 × 10⁻³⁴ J·s</span></div>
+          <div class="flex justify-between gap-2"><span>Carga electrón (e):</span><span>1,602 × 10⁻¹⁹ C</span></div>
+          <div class="flex justify-between gap-2"><span>Boltzmann (kB):</span><span>1,381 × 10⁻²³ J/K</span></div>
+          <div class="flex justify-between gap-2"><span>Permitividad (ε₀):</span><span>8,854 × 10⁻¹² F/m</span></div>
+          <div class="flex justify-between gap-2"><span>Permeabilidad (μ₀):</span><span>4π × 10⁻⁷ H/m</span></div>
+          <div class="flex justify-between gap-2"><span>Gases ideales (R):</span><span>8,314 J/(mol·K)</span></div>
+          <div class="flex justify-between gap-2"><span>Gravedad (g):</span><span>9,81 m/s²</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-sm flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <span>¿Quieres comprobar resultados numéricos al instante?</span>
+      <div class="flex flex-wrap gap-2">
+        <a href="/herramientas/frecuencia-nyquist" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-indigo-500/50 transition">Nyquist →</a>
+        <a href="/herramientas/divisor-de-tension" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-indigo-500/50 transition">Thévenin →</a>
+        <a href="/herramientas/conversor-energia-potencia" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-indigo-500/50 transition">Energía/Potencia →</a>
       </div>
     </div>
   </section>
