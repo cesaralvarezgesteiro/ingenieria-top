@@ -15,6 +15,6 @@ Publica 1 artículo al día (o 3–4 por semana) enlazando siempre a **1 examen 
 | Día 9 | ✅ Cómo dibujar diagramas de cortantes y flectores en 5 pasos | `/blog/diagramas-cortantes-flectores-5-pasos` |
 | Día 10 | ✅ Conversión de unidades en ingeniería: errores típicos que cuestan puntos | `/blog/conversion-unidades-ingenieria-errores-tipicos` |
 | Día 11 | ✅ Mejores calculadoras científicas y gráficas permitidas en la universidad | `/blog/mejores-calculadoras-cientificas-universidad` |
-| Día 12 | Cómo organizar tus apuntes y exámenes en Notion u Obsidian | `/blog/preparar-examen-calculo-7-dias` |
-| Día 13 | Qué aprender primero si entras a Ingeniería Informática este año | `/examenes/informatica` |
-| Día 14 | Guía para elegir especialidad o mención en 3.º de ingeniería | `/carreras` |
+| Día 12 | ✅ Cómo organizar tus apuntes y exámenes en Notion u Obsidian | `/blog/organizar-apuntes-examenes-notion-obsidian` |
+| Día 13 | ✅ Qué aprender primero si entras a Ingeniería Informática este año | `/blog/que-aprender-primero-ingenieria-informatica` |
+| Día 14 | ✅ Guía para elegir especialidad o mención en 3.º de ingeniería | `/blog/elegir-especialidad-mencion-ingenieria` |
