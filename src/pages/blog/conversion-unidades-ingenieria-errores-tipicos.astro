@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Conversión de unidades en ingeniería: errores típicos que cuestan puntos — ingenieria.top"
+  description="Evita los fallos más frecuentes al convertir unidades en Termodinámica, Fluidos, Circuitos y Física (bar, atm, Pa, L, m³, kWh, mm)."
+  type="article"
+  image="/images/hero-ingenieria.webp"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-indigo-500">Conversión de unidades</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-indigo-500">FUNDAMENTOS · 4 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Conversión de unidades en ingeniería: errores típicos que cuestan puntos
+      </h1>
+      <img
+        src="/images/hero-ingenieria.webp"
+        alt="Conversión de unidades en ingeniería"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        Puedes plantear perfectamente un problema de examen y aun así sacar 0 en el apartado numérico por un factor de 1.000. Estos son los 5 despistes más habituales:
+      </p>
+
+      <ul class="list-disc pl-5 space-y-2.5">
+        <li><strong>Litros a metros cúbicos:</strong> <code>1 m³ = 1000 L</code> (no 100).</li>
+        <li><strong>Centímetros cuadrados / cúbicos:</strong> <code>1 m² = 10⁴ cm²</code> y <code>1 m³ = 10⁶ cm³</code>. Recuerda elevar el factor de conversión.</li>
+        <li><strong>Grados Celsius a Kelvin:</strong> Obligatorio sumar <code>273,15</code> en gas ideal y Carnot.</li>
+        <li><strong>bar, atm y Pa:</strong> <code>1 bar = 10⁵ Pa</code>, mientras que <code>1 atm = 101 325 Pa</code>.</li>
+        <li><strong>mA y kΩ en circuitos:</strong> <code>1 mA · 1 kΩ = 1 V</code> (los prefijos <code>10⁻³</code> y <code>10³</code> se cancelan).</li>
+      </ul>
+
+      <div class="p-5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 mt-6">
+        <p class="text-sm font-medium">
+          Verifica cualquier conversión al instante en nuestro <a href="/herramientas/conversor-presion" class="text-cyan-500 underline font-semibold">Conversor de Presión</a> y la <a href="/herramientas/calculadora-ley-de-ohm" class="text-cyan-500 underline font-semibold">Calculadora Ley de Ohm</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

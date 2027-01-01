@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Teorema de muestreo de Nyquist y aliasing explicado fácil — ingenieria.top"
+  description="Entiende la frecuencia de muestreo de Nyquist-Shannon, qué es el aliasing y cómo evitarlo en exámenes de Señales y Sistemas."
+  type="article"
+  image="/images/uvigo-teleco.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-sky-500">Nyquist y aliasing</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-sky-500">TELECOMUNICACIONES · 5 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Teorema de muestreo de Nyquist y aliasing explicado fácil
+      </h1>
+      <img
+        src="/images/uvigo-teleco.webp"
+        alt="Teorema de muestreo de Nyquist y aliasing"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        Cuando pasas una señal continua (audio, radio, sensores) a digital, tomas muestras cada cierto tiempo. Si tomas muy pocas, la señal reconstruida se convierte en otra frecuencia falsa: eso es el <strong>aliasing</strong> (como las hélices de un helicóptero que parecen girar al revés en vídeo).
+      </p>
+
+      <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 text-center overflow-x-auto" is:raw>
+        $$f_s \ge 2 \cdot f_{\max}$$
+      </div>
+
+      <p is:raw>
+        Para reconstruir la señal sin pérdida, la frecuencia de muestreo ($f_s$) debe ser al menos <strong>el doble de la frecuencia máxima</strong> ($f_{\max}$) presente en la señal. Por ejemplo, el audio de CD usa 44,1 kHz porque el oído humano llega hasta unos 20 kHz ($2 \times 20 = 40\text{ kHz}$).
+      </p>
+
+      <div class="p-5 rounded-2xl bg-sky-500/10 border border-sky-500/20 mt-6">
+        <p class="text-sm font-medium">
+          Mira un ejercicio resuelto real en el <a href="/examenes/telecomunicaciones/senales-sistemas-2025" class="text-sky-500 underline font-semibold">Examen de Señales y Sistemas (2025)</a> o visita el hub de <a href="/universidades/uvigo-teleco" class="text-sky-500 underline font-semibold">EET UVigo (Teleco)</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

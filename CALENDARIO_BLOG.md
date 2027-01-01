@@ -10,11 +10,11 @@ Publica 1 artículo al día (o 3–4 por semana) enlazando siempre a **1 examen 
 | Día 4 | ✅ Excel vs Python para prácticas de laboratorio de Física | `/blog/excel-vs-python-practicas-fisica` |
 | Día 5 | ✅ Ingeniería Industrial vs Mecánica vs Electrónica: diferencias reales | `/blog/industrial-vs-mecanica-vs-electronica` |
 | Día 6 | ✅ Cómo resolver circuitos por Thévenin y Norton sin equivocarte de signo | `/blog/thevenin-norton-sin-equivocarte-signo` |
-| Día 7 | Notación Big-O explicada para principiantes (con ejemplos en Python) | `/examenes/informatica/estructuras-datos-2025` |
-| Día 8 | Teorema de muestreo de Nyquist y aliasing explicado fácil | `/examenes/telecomunicaciones/senales-sistemas-2025` |
-| Día 9 | Cómo dibujar diagramas de cortantes y flectores en 5 pasos | `/cursos/resistencia-de-materiales` |
-| Día 10 | Conversión de unidades en ingeniería: errores típicos que cuestan puntos | `/herramientas` |
-| Día 11 | Mejores calculadoras científicas y gráficas permitidas en la universidad | `/formularios` |
+| Día 7 | ✅ Notación Big-O explicada para principiantes (con ejemplos en Python) | `/blog/notacion-big-o-principiantes-python` |
+| Día 8 | ✅ Teorema de muestreo de Nyquist y aliasing explicado fácil | `/blog/teorema-muestreo-nyquist-aliasing` |
+| Día 9 | ✅ Cómo dibujar diagramas de cortantes y flectores en 5 pasos | `/blog/diagramas-cortantes-flectores-5-pasos` |
+| Día 10 | ✅ Conversión de unidades en ingeniería: errores típicos que cuestan puntos | `/blog/conversion-unidades-ingenieria-errores-tipicos` |
+| Día 11 | ✅ Mejores calculadoras científicas y gráficas permitidas en la universidad | `/blog/mejores-calculadoras-cientificas-universidad` |
 | Día 12 | Cómo organizar tus apuntes y exámenes en Notion u Obsidian | `/blog/preparar-examen-calculo-7-dias` |
 | Día 13 | Qué aprender primero si entras a Ingeniería Informática este año | `/examenes/informatica` |
 | Día 14 | Guía para elegir especialidad o mención en 3.º de ingeniería | `/carreras` |

@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Cómo dibujar diagramas de cortantes y flectores en 5 pasos — ingenieria.top"
+  description="Método práctico en 5 pasos para trazar diagramas de esfuerzos cortantes V(x) y momentos flectores M(x) en vigas sin equivocarte."
+  type="article"
+  image="/images/curso-resistencia.webp"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-amber-500">Cortantes y flectores</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-amber-500">ESTRUCTURAS · 6 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Cómo dibujar diagramas de cortantes y flectores en 5 pasos
+      </h1>
+      <img
+        src="/images/curso-resistencia.webp"
+        alt="Cómo dibujar diagramas de cortantes y flectores"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        Los diagramas de cortantes <code>V(x)</code> y momentos flectores <code>M(x)</code> son obligatorios en Resistencia de Materiales y Estructuras. Si sigues siempre estos 5 pasos, te saldrán cerrados a cero a la primera:
+      </p>
+
+      <ol class="list-decimal pl-5 space-y-2.5">
+        <li><strong>Calcula las reacciones en los apoyos</strong> usando equilibrio estático (<code>ΣFx = 0</code>, <code>ΣFy = 0</code>, <code>ΣM = 0</code>).</li>
+        <li><strong>Divide la viga en tramos</strong> cada vez que aparezca una carga puntual, un apoyo, un momento aplicado o cambie la carga repartida.</li>
+        <li><strong>Traza el cortante <code>V(x)</code> de izquierda a derecha:</strong> una fuerza hacia arriba sube el diagrama; hacia abajo lo baja; una carga repartida genera una recta inclinada.</li>
+        <li><strong>Usa el área bajo <code>V(x)</code> para dibujar <code>M(x)</code>:</strong> donde <code>V(x) = 0</code>, el momento flector alcanza un <strong>máximo o mínimo</strong>.</li>
+        <li><strong>Comprueba que cierra en 0</strong> al final del apoyo libre (si no cierra, revisa el signo de una reacción).</li>
+      </ol>
+
+      <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 mt-6">
+        <p class="text-sm font-medium">
+          Repasa la fórmula de Navier y la Ley de Hooke en el <a href="/cursos/resistencia-de-materiales" class="text-amber-500 underline font-semibold">Curso Gratis de Resistencia de Materiales</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

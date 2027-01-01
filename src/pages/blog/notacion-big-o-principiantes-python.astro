@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Notación Big-O explicada para principiantes (con ejemplos en Python) — ingenieria.top"
+  description="Entiende O(1), O(log n), O(n), O(n log n) y O(n²) con ejemplos reales en Python para aprobar Estructuras de Datos y Algoritmos."
+  type="article"
+  image="/images/curso-python.webp"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-indigo-500">Inicio</a> /
+      <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+      <span class="text-cyan-500">Notación Big-O</span>
+    </nav>
+
+    <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+      <span class="text-xs font-mono text-cyan-500">ALGORITMOS · 5 MIN LECTURA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+        Notación Big-O explicada para principiantes (con ejemplos en Python)
+      </h1>
+      <img
+        src="/images/curso-python.webp"
+        alt="Notación Big-O explicada con ejemplos en Python"
+        class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800"
+      />
+    </header>
+
+    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+      <p>
+        La notación <strong>Big-O</strong> mide cómo crece el tiempo (o la memoria) de un algoritmo cuando aumenta el tamaño de entrada <code>n</code>. No mide segundos exactos, sino el <strong>ritmo de crecimiento</strong> en el peor caso.
+      </p>
+
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong><code>O(1)</code> — Constante:</strong> Acceder a <code>arr[0]</code>. Da igual si la lista tiene 10 o 10 millones de elementos.</li>
+        <li><strong><code>O(log n)</code> — Logarítmica:</strong> Búsqueda binaria. En cada paso descartas la mitad de los datos.</li>
+        <li><strong><code>O(n)</code> — Lineal:</strong> Un único bucle que recorre la lista completa.</li>
+        <li><strong><code>O(n log n)</code> — Cuasilineal:</strong> Ordenamientos eficientes como Mergesort o Timsort (el <code>sorted()</code> de Python).</li>
+        <li><strong><code>O(n²)</code> — Cuadrática:</strong> Dos bucles anidados sobre la misma lista. Se vuelve lenta muy rápido.</li>
+      </ul>
+
+      <pre class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto"><code>{`# O(n): un bucle
+def sumar(arr):
+    total = 0
+    for x in arr:
+        total += x
+    return total
+
+# O(n^2): bucle anidado
+def pares(arr):
+    for a in arr:
+        for b in arr:
+            print(a, b)`}</code></pre>
+
+      <div class="p-5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 mt-6">
+        <p class="text-sm font-medium">
+          Ponlo a prueba con el <a href="/examenes/informatica/estructuras-datos-2025" class="text-cyan-500 underline font-semibold">Examen Resuelto de Estructuras de Datos (Big-O y BST)</a> y el <a href="/cursos/python-para-ingenieria" class="text-cyan-500 underline font-semibold">Curso Gratis de Python</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>
