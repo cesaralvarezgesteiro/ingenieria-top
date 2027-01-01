@@ -1,0 +1,64 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Cálculo I y II — Ejercicios Resueltos UVigo Teleco (EET) | ingenieria.top"
+  description="Problemas tipo resueltos paso a paso de Cálculo I y II para Teleco en la EET UVigo: Taylor, integrales impropias y ecuaciones diferenciales."
+  type="article"
+  image="/images/curso-calculo.webp"
+>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
+  ></script>
+
+  <article class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/universidades/uvigo-teleco" class="hover:text-indigo-500">EET UVigo Teleco</a> /
+        <span class="text-indigo-500">Cálculo I y II</span>
+      </nav>
+
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="text-xs font-mono text-indigo-500">EET UVIGO · 1.º CURSO</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+          Cálculo I y II — Ejercicios Tipo Resueltos (UVigo Teleco)
+        </h1>
+        <img src="/images/curso-calculo.webp" alt="Cálculo I y II UVigo Teleco" class="mt-5 w-full h-52 object-cover rounded-2xl border border-slate-200 dark:border-slate-800" />
+      </header>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3" is:raw>
+        <h2 class="text-lg font-bold">Ejercicio 1: Límite con desarrollo de Taylor</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Calcula el siguiente límite en $x = 0$:</p>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 text-center overflow-x-auto">
+          $$L = \lim_{x \to 0} \frac{\sin(x) - x}{x^3}$$
+        </div>
+        <details open>
+          <summary class="cursor-pointer text-sm font-semibold text-indigo-500">Ver solución paso a paso</summary>
+          <p class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+            Usamos Taylor hasta orden 3: $\sin(x) = x - \frac{x^3}{6} + o(x^3)$. Sustituyendo: $L = \lim_{x \to 0} \frac{-x^3/6}{x^3} = -\frac{1}{6}$.
+          </p>
+        </details>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3" is:raw>
+        <h2 class="text-lg font-bold">Ejercicio 2: Integral impropia convergente</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Estudia y calcula:</p>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 text-center overflow-x-auto">
+          $$I = \int_0^{\infty} e^{-2t} \, dt$$
+        </div>
+        <details>
+          <summary class="cursor-pointer text-sm font-semibold text-indigo-500">Ver solución paso a paso</summary>
+          <p class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+            $I = \lim_{b \to \infty} \left[-\frac{1}{2}e^{-2t}\right]_0^b = 0 - \left(-\frac{1}{2}\right) = \frac{1}{2}$ (convergente).
+          </p>
+        </details>
+      </section>
+    </div>
+  </article>
+</Layout>
