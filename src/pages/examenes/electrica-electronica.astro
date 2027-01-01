@@ -1,35 +1,35 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const asignaturas = [
-  { nombre: 'Teoría de Circuitos', desc: 'Análisis nodal, mallas, Thévenin, Norton y fasores.', examenes: 22, href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
-  { nombre: 'Electromagnetismo', desc: 'Campos eléctricos y magnéticos, leyes de Maxwell y ondas.', examenes: 15, href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
-  { nombre: 'Señales y Sistemas', desc: 'Transformada de Fourier, Laplace, Z y filtros.', examenes: 13, href: '/examenes/telecomunicaciones/senales-sistemas-2025' },
-  { nombre: 'Electrónica Analógica y Digital', desc: 'Diodos, transistores, amplificadores operacionales y puertas lógicas.', examenes: 10, href: '/herramientas' },
+  { nombre: 'TeorÃ­a de Circuitos', desc: 'AnÃ¡lisis nodal, mallas, ThÃ©venin, Norton y fasores.', examenes: 22, href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
+  { nombre: 'Electromagnetismo', desc: 'Campos elÃ©ctricos y magnÃ©ticos, leyes de Maxwell y ondas.', examenes: 15, href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
+  { nombre: 'SeÃ±ales y Sistemas', desc: 'Transformada de Fourier, Laplace, Z y filtros.', examenes: 13, href: '/examenes/telecomunicaciones/senales-sistemas-2025' },
+  { nombre: 'ElectrÃ³nica AnalÃ³gica y Digital', desc: 'Diodos, transistores, amplificadores operacionales y puertas lÃ³gicas.', examenes: 10, href: '/herramientas' },
 ];
 ---
 
 <Layout
-  title="Exámenes Resueltos de Ingeniería Eléctrica y Electrónica — ingenieria.top"
-  description="Exámenes resueltos de Teoría de Circuitos, Electromagnetismo, Señales y Sistemas y Electrónica."
+  title="ExÃ¡menes Resueltos de IngenierÃ­a ElÃ©ctrica y ElectrÃ³nica â€” ingenieria.top"
+  description="ExÃ¡menes resueltos de TeorÃ­a de Circuitos, Electromagnetismo, SeÃ±ales y Sistemas y ElectrÃ³nica."
 >
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
       <a href="/" class="hover:text-indigo-500">Inicio</a> /
-      <span>Exámenes</span> /
-      <span class="text-emerald-500">Eléctrica y Electrónica</span>
+      <span>ExÃ¡menes</span> /
+      <span class="text-emerald-500">ElÃ©ctrica y ElectrÃ³nica</span>
     </nav>
     <div class="max-w-3xl mb-10">
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Exámenes Resueltos de Eléctrica y Electrónica</h1>
-      <p class="text-slate-600 dark:text-slate-400">Solucionarios detallados de circuitos, señales y electrónica.</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">ExÃ¡menes Resueltos de ElÃ©ctrica y ElectrÃ³nica</h1>
+      <p class="text-slate-600 dark:text-slate-400">Solucionarios detallados de circuitos, seÃ±ales y electrÃ³nica.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
       {asignaturas.map((asig) => (
         <a href={asig.href} class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-bold">{asig.nombre}</h2>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400">{asig.examenes} exámenes</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400">{asig.examenes} exÃ¡menes</span>
           </div>
           <p class="text-sm text-slate-500 dark:text-slate-400">{asig.desc}</p>
         </a>
@@ -37,18 +37,18 @@ const asignaturas = [
     </div>
 
     <CategorySeoBlock
-      categoryName="Eléctrica y Electrónica"
+      categoryName="ElÃ©ctrica y ElectrÃ³nica"
       categoryPath="/examenes/electrica-electronica"
       seoTitle="Comprueba tus resultados en segundos"
-      seoText="El método nodal, el teorema de Thévenin y el cálculo de máxima transferencia de potencia se repiten en casi todos los parciales de segundo curso."
+      seoText="El mÃ©todo nodal, el teorema de ThÃ©venin y el cÃ¡lculo de mÃ¡xima transferencia de potencia se repiten en casi todos los parciales de segundo curso."
       relatedLinks={[
         { label: 'Calculadora Ley de Ohm', href: '/herramientas' },
-        { label: 'Examen Thévenin', href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
-        { label: 'Señales y Sistemas', href: '/examenes/telecomunicaciones/senales-sistemas-2025' },
+        { label: 'Examen ThÃ©venin', href: '/examenes/electrica-electronica/circuitos-uc3m-2024' },
+        { label: 'SeÃ±ales y Sistemas', href: '/examenes/telecomunicaciones/senales-sistemas-2025' },
       ]}
       faqs={[
-        { q: '¿Cómo hallar Rth si solo hay fuentes independientes?', a: 'Cortocircuita las fuentes de tensión, abre las de corriente y calcula la resistencia equivalente vista desde los terminales.' },
-        { q: '¿Cuándo se da la máxima transferencia de potencia?', a: 'Cuando la resistencia de carga es igual a la resistencia de Thévenin (RL = Rth).' },
+        { q: 'Â¿CÃ³mo hallar Rth si solo hay fuentes independientes?', a: 'Cortocircuita las fuentes de tensiÃ³n, abre las de corriente y calcula la resistencia equivalente vista desde los terminales.' },
+        { q: 'Â¿CuÃ¡ndo se da la mÃ¡xima transferencia de potencia?', a: 'Cuando la resistencia de carga es igual a la resistencia de ThÃ©venin (RL = Rth).' },
       ]}
     />
   </section>

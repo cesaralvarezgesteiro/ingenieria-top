@@ -1,47 +1,47 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import CategorySeoBlock from '../../components/CategorySeoBlock.astro';
 
 const cursos = [
   {
-    curso: '1.º Curso',
+    curso: '1.Âº Curso',
     color: 'text-indigo-500 bg-indigo-500/10',
     asignaturas: [
-      { nombre: 'Cálculo I y II', href: '/examenes/tronco-comun/calculo-1-upm-2025', detalle: 'Límites, derivadas, integrales y series' },
-      { nombre: 'Álgebra Lineal', href: '/cursos/calculo-diferencial-integral', detalle: 'Matrices, autovalores y espacios vectoriales' },
-      { nombre: 'Física y Fundamentos', href: '/examenes/tronco-comun', detalle: 'Mecánica, ondas y electromagnetismo básico' },
-      { nombre: 'Programación', href: '/cursos/python-para-ingenieria', detalle: 'Algoritmos y cálculo numérico' },
+      { nombre: 'CÃ¡lculo I y II', href: '/examenes/tronco-comun/calculo-1-upm-2025', detalle: 'LÃ­mites, derivadas, integrales y series' },
+      { nombre: 'Ãlgebra Lineal', href: '/cursos/calculo-diferencial-integral', detalle: 'Matrices, autovalores y espacios vectoriales' },
+      { nombre: 'FÃ­sica y Fundamentos', href: '/examenes/tronco-comun', detalle: 'MecÃ¡nica, ondas y electromagnetismo bÃ¡sico' },
+      { nombre: 'ProgramaciÃ³n', href: '/cursos/python-para-ingenieria', detalle: 'Algoritmos y cÃ¡lculo numÃ©rico' },
     ],
   },
   {
-    curso: '2.º Curso',
+    curso: '2.Âº Curso',
     color: 'text-emerald-500 bg-emerald-500/10',
     asignaturas: [
-      { nombre: 'Teoría de Circuitos / Análisis de Circuitos', href: '/examenes/electrica-electronica/circuitos-uc3m-2024', detalle: 'Nodal, mallas, Thévenin y fasores' },
-      { nombre: 'Señales y Sistemas', href: '/examenes/telecomunicaciones/senales-sistemas-2025', detalle: 'LTI, Fourier, Laplace y Nyquist' },
-      { nombre: 'Estructuras de Datos y Algoritmos', href: '/examenes/informatica/estructuras-datos-2025', detalle: 'Complejidad Big-O y árboles' },
-      { nombre: 'Electrónica Básica', href: '/herramientas', detalle: 'Diodos, transistores y Ley de Ohm' },
+      { nombre: 'TeorÃ­a de Circuitos / AnÃ¡lisis de Circuitos', href: '/examenes/electrica-electronica/circuitos-uc3m-2024', detalle: 'Nodal, mallas, ThÃ©venin y fasores' },
+      { nombre: 'SeÃ±ales y Sistemas', href: '/examenes/telecomunicaciones/senales-sistemas-2025', detalle: 'LTI, Fourier, Laplace y Nyquist' },
+      { nombre: 'Estructuras de Datos y Algoritmos', href: '/examenes/informatica/estructuras-datos-2025', detalle: 'Complejidad Big-O y Ã¡rboles' },
+      { nombre: 'ElectrÃ³nica BÃ¡sica', href: '/herramientas', detalle: 'Diodos, transistores y Ley de Ohm' },
     ],
   },
   {
-    curso: '3.º y 4.º Curso',
+    curso: '3.Âº y 4.Âº Curso',
     color: 'text-sky-500 bg-sky-500/10',
     asignaturas: [
-      { nombre: 'Campos Electromagnéticos y Propagación', href: '/examenes/telecomunicaciones', detalle: 'Maxwell, líneas y carta de Smith' },
-      { nombre: 'Redes y Telemática', href: '/examenes/telecomunicaciones', detalle: 'TCP/IP, enrutamiento y conmutación' },
-      { nombre: 'Tratamiento Digital de Señales (DSP)', href: '/cursos/python-para-ingenieria', detalle: 'DFT, FFT y filtros digitales' },
-      { nombre: 'TFG y Software Técnico', href: '/blog/matlab-vs-python-ingenieria', detalle: 'MATLAB vs Python y salidas 2026' },
+      { nombre: 'Campos ElectromagnÃ©ticos y PropagaciÃ³n', href: '/examenes/telecomunicaciones', detalle: 'Maxwell, lÃ­neas y carta de Smith' },
+      { nombre: 'Redes y TelemÃ¡tica', href: '/examenes/telecomunicaciones', detalle: 'TCP/IP, enrutamiento y conmutaciÃ³n' },
+      { nombre: 'Tratamiento Digital de SeÃ±ales (DSP)', href: '/cursos/python-para-ingenieria', detalle: 'DFT, FFT y filtros digitales' },
+      { nombre: 'TFG y Software TÃ©cnico', href: '/blog/matlab-vs-python-ingenieria', detalle: 'MATLAB vs Python y salidas 2026' },
     ],
   },
 ];
 ---
 
 <Layout
-  title="UVigo Teleco (EET) — Exámenes, Cursos y Recursos | ingenieria.top"
-  description="Recursos, ejercicios tipo resueltos paso a paso, formularios y guías por curso para el Grado en Ingeniería de Tecnologías de Telecomunicación en la Escola de Enxeñaría de Telecomunicación (UVigo)."
+  title="UVigo Teleco (EET) â€” ExÃ¡menes, Cursos y Recursos | ingenieria.top"
+  description="Recursos, ejercicios tipo resueltos paso a paso, formularios y guÃ­as por curso para el Grado en IngenierÃ­a de TecnologÃ­as de TelecomunicaciÃ³n en la Escola de EnxeÃ±arÃ­a de TelecomunicaciÃ³n (UVigo)."
   image="/images/uvigo-teleco.webp"
 >
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center gap-2">
       <a href="/" class="hover:text-indigo-500">Inicio</a> /
       <a href="/examenes/telecomunicaciones" class="hover:text-indigo-500">Telecomunicaciones</a> /
@@ -50,13 +50,13 @@ const cursos = [
 
     <div class="max-w-3xl mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-500 text-xs font-mono mb-4">
-        Escola de Enxeñaría de Telecomunicación · Universidade de Vigo
+        Escola de EnxeÃ±arÃ­a de TelecomunicaciÃ³n Â· Universidade de Vigo
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-        Recursos y Exámenes Tipo para UVigo Teleco
+        Recursos y ExÃ¡menes Tipo para UVigo Teleco
       </h1>
       <p class="text-slate-600 dark:text-slate-400">
-        Guía organizada por curso con ejercicios tipo resueltos paso a paso, cursos gratis y calculadoras pensadas para estudiantes de Telecomunicaciones en la EET (Vigo).
+        GuÃ­a organizada por curso con ejercicios tipo resueltos paso a paso, cursos gratis y calculadoras pensadas para estudiantes de Telecomunicaciones en la EET (Vigo).
       </p>
       <img src="/images/uvigo-teleco.webp" alt="Telecomunicaciones EET UVigo" class="mt-6 w-full h-56 sm:h-64 object-cover rounded-2xl border border-slate-200 dark:border-slate-800" />
     </div>
@@ -75,7 +75,7 @@ const cursos = [
               >
                 <h2 class="font-bold text-lg">{asig.nombre}</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{asig.detalle}</p>
-                <div class="mt-3 text-xs font-semibold text-sky-500">Ver recursos y ejercicios →</div>
+                <div class="mt-3 text-xs font-semibold text-sky-500">Ver recursos y ejercicios â†’</div>
               </a>
             ))}
           </div>
@@ -86,16 +86,16 @@ const cursos = [
     <CategorySeoBlock
       categoryName="EET UVigo (Teleco)"
       categoryPath="/universidades/uvigo-teleco"
-      seoTitle="¿Quieres que resolvamos un ejercicio tipo de tu asignatura en la EET?"
-      seoText="Esta sección crece con los temas que más dudas generan en Telecomunicaciones en la UVigo. Todo el contenido se publica con enunciados propios o adaptados y soluciones originales paso a paso en KaTeX."
+      seoTitle="Â¿Quieres que resolvamos un ejercicio tipo de tu asignatura en la EET?"
+      seoText="Esta secciÃ³n crece con los temas que mÃ¡s dudas generan en Telecomunicaciones en la UVigo. Todo el contenido se publica con enunciados propios o adaptados y soluciones originales paso a paso en KaTeX."
       relatedLinks={[
         { label: 'Proponer ejercicio', href: '/contacto' },
         { label: 'Formularios PDF', href: '/formularios' },
         { label: 'Calculadora Ohm', href: '/herramientas' },
       ]}
       faqs={[
-        { q: '¿Esta página es oficial de la Universidade de Vigo?', a: 'No, ingenieria.top es una plataforma educativa independiente de apoyo al estudio con recursos propios y gratuitos.' },
-        { q: '¿Qué asignaturas se irán ampliando primero?', a: 'Priorizamos Cálculo, Teoría de Circuitos, Señales y Sistemas, Campos Electromagnéticos y Programación.' },
+        { q: 'Â¿Esta pÃ¡gina es oficial de la Universidade de Vigo?', a: 'No, ingenieria.top es una plataforma educativa independiente de apoyo al estudio con recursos propios y gratuitos.' },
+        { q: 'Â¿QuÃ© asignaturas se irÃ¡n ampliando primero?', a: 'Priorizamos CÃ¡lculo, TeorÃ­a de Circuitos, SeÃ±ales y Sistemas, Campos ElectromagnÃ©ticos y ProgramaciÃ³n.' },
       ]}
     />
   </section>

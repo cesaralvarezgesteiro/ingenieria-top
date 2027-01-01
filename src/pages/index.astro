@@ -132,22 +132,32 @@ const cursos = [
 
 const posts = [
   {
+    href: '/blog/10-integrales-examenes-ingenieria-resueltas',
+    cat: 'Cálculo I',
+    titulo: 'Las 10 integrales que más caen en exámenes (resueltas)',
+    lectura: '7 min lectura',
+    img: '/images/curso-calculo.webp',
+  },
+  {
     href: '/blog/matlab-vs-python-ingenieria',
     cat: 'Software',
     titulo: 'MATLAB vs Python en ingeniería: cuándo usar cada uno',
     lectura: '4 min lectura',
+    img: '/images/curso-python.webp',
   },
   {
     href: '/blog/especialidades-ingenieria-mejor-pagadas-2026',
     cat: 'Salidas Profesionales',
     titulo: 'Las 7 especialidades de ingeniería mejor pagadas en 2026',
     lectura: '5 min lectura',
+    img: '/images/blog-salidas-2026.webp',
   },
   {
-    href: '/blog/preparar-examen-calculo-7-dias',
-    cat: 'Productividad',
-    titulo: 'Cómo preparar un examen final de Cálculo I en 7 días',
-    lectura: '6 min lectura',
+    href: '/blog/thevenin-norton-sin-equivocarte-signo',
+    cat: 'Circuitos',
+    titulo: 'Thévenin y Norton sin equivocarte de signo',
+    lectura: '5 min lectura',
+    img: '/images/examen-circuitos.webp',
   },
 ];
 
@@ -271,7 +281,7 @@ const searchIndex = [
       </div>
 
       <!-- Banner visual Hero -->
-      <div class="mt-10 max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-indigo-500/10">
+      <div class="mt-10 max-w-[1440px] mx-auto rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-indigo-500/10">
         <img
           src="/images/hero-ingenieria.webp"
           alt="Ilustración técnica de ingeniería: curvas matemáticas, circuitos y estructuras en modo oscuro"
@@ -344,7 +354,7 @@ const searchIndex = [
       <a href="/examenes/tronco-comun" class="text-sm font-semibold text-indigo-500 hover:underline">Explorar ramas →</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       {examenes.map((ex) => (
         <a href={ex.href} class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition">
           <div>
@@ -453,14 +463,14 @@ const searchIndex = [
       <a href="/blog" class="text-sm font-semibold text-indigo-500 hover:underline">Ver blog →</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {posts.map((post, idx) => (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {posts.map((post) => (
         <a href={post.href} class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col">
           <img
-            src={idx === 0 ? '/images/curso-python.webp' : idx === 1 ? '/images/blog-salidas-2026.webp' : '/images/curso-calculo.webp'}
+            src={post.img}
             alt={post.titulo}
             loading="lazy"
-            class="w-full h-36 object-cover"
+            class="w-full h-40 object-cover"
           />
           <div class="p-5">
             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">

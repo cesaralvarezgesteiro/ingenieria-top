@@ -17,6 +17,46 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://ingenieria.top').toString();
 const ogImageURL = new URL(image, Astro.site ?? 'https://ingenieria.top').toString();
+
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'ingenieria.top',
+      url: 'https://ingenieria.top',
+      logo: 'https://ingenieria.top/images/hero-ingenieria.webp',
+    },
+    {
+      '@type': 'WebSite',
+      name: 'ingenieria.top',
+      url: 'https://ingenieria.top',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://ingenieria.top/#buscador?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
+};
+
+const articleSchema =
+  type === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description,
+        image: ogImageURL,
+        mainEntityOfPage: canonicalURL,
+        author: { '@type': 'Organization', name: 'ingenieria.top' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'ingenieria.top',
+          logo: { '@type': 'ImageObject', url: 'https://ingenieria.top/images/hero-ingenieria.webp' },
+        },
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -62,8 +102,18 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://ingenieria.top').toStri
         }
       })();
     </script>
+    <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
+    {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30">
+    {type === 'article' && (
+      <div
+        id="reading-progress"
+        aria-hidden="true"
+        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 z-[60] transition-[width] duration-75"
+        style="width: 0%"
+      />
+    )}
     <!-- Navbar -->
     <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
       <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
@@ -185,6 +235,18 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://ingenieria.top').toStri
         const isHidden = mobileMenu?.classList.toggle('hidden');
         mobileBtn.setAttribute('aria-expanded', String(!isHidden));
       });
+
+      const progressBar = document.getElementById('reading-progress');
+      if (progressBar) {
+        const updateProgress = () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.width = `${pct}%`;
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
     </script>
   </body>
 </html>

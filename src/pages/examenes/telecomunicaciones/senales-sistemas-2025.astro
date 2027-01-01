@@ -1,10 +1,10 @@
----
+﻿---
 import Layout from '../../../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Examen Señales y Sistemas Resuelto (2025) — ingenieria.top"
-  description="Examen resuelto de Señales y Sistemas para Telecomunicaciones: sistemas LTI, transformada de Laplace y teorema de muestreo de Nyquist."
+  title="Examen SeÃ±ales y Sistemas Resuelto (2025) â€” ingenieria.top"
+  description="Examen resuelto de SeÃ±ales y Sistemas para Telecomunicaciones: sistemas LTI, transformada de Laplace y teorema de muestreo de Nyquist."
   type="article"
 >
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -15,18 +15,18 @@ import Layout from '../../../layouts/Layout.astro';
     onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"
   ></script>
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+  <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
     <article class="lg:col-span-2 space-y-8" is:raw>
       <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
         <a href="/" class="hover:text-indigo-500">Inicio</a> /
         <a href="/examenes/telecomunicaciones" class="hover:text-indigo-500">Telecomunicaciones</a> /
-        <span class="text-sky-500">Señales y Sistemas (2025)</span>
+        <span class="text-sky-500">SeÃ±ales y Sistemas (2025)</span>
       </nav>
 
       <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
         <div class="flex flex-wrap gap-2 mb-3">
-          <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-500 text-xs font-mono">Señales y Sistemas</span>
-          <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-xs font-mono">Teleco · 2025</span>
+          <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-500 text-xs font-mono">SeÃ±ales y Sistemas</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-xs font-mono">Teleco Â· 2025</span>
           <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-xs font-mono">Resuelto</span>
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -43,19 +43,19 @@ import Layout from '../../../layouts/Layout.astro';
           <span class="text-xs font-mono text-slate-400">Nyquist</span>
         </div>
         <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          Dada la señal analógica $x(t) = 3\cos(200\pi t) + 5\sin(600\pi t)$, determina la frecuencia mínima de muestreo $f_s$ para reconstruirla sin aliasing según el teorema de Nyquist-Shannon.
+          Dada la seÃ±al analÃ³gica $x(t) = 3\cos(200\pi t) + 5\sin(600\pi t)$, determina la frecuencia mÃ­nima de muestreo $f_s$ para reconstruirla sin aliasing segÃºn el teorema de Nyquist-Shannon.
         </p>
 
         <details class="group pt-2" open>
           <summary class="cursor-pointer select-none inline-flex items-center gap-2 text-sm font-semibold text-sky-500 hover:text-sky-400">
-            <span>Ver solución paso a paso</span>
+            <span>Ver soluciÃ³n paso a paso</span>
           </summary>
           <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3 text-sm text-slate-700 dark:text-slate-300">
             <p><strong>Paso 1:</strong> Extraemos las frecuencias de cada componente ($2\pi f t$):</p>
             <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto">
               $$f_1 = \frac{200\pi}{2\pi} = 100\ \text{Hz}, \qquad f_2 = \frac{600\pi}{2\pi} = 300\ \text{Hz}$$
             </div>
-            <p><strong>Paso 2:</strong> La frecuencia máxima es $f_{\max} = 300\ \text{Hz}$. Aplicamos Nyquist:</p>
+            <p><strong>Paso 2:</strong> La frecuencia mÃ¡xima es $f_{\max} = 300\ \text{Hz}$. Aplicamos Nyquist:</p>
             <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 overflow-x-auto">
               $$f_s \ge 2 f_{\max} = 2 \cdot 300 = 600\ \text{Hz}$$
             </div>
@@ -69,16 +69,16 @@ import Layout from '../../../layouts/Layout.astro';
           <span class="text-xs font-mono text-slate-400">Estabilidad LTI</span>
         </div>
         <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          Un sistema LTI causal tiene función de transferencia $H(s) = \frac{1}{s + 3}$. ¿Es estable BIBO? Justifica tu respuesta con la ubicación del polo.
+          Un sistema LTI causal tiene funciÃ³n de transferencia $H(s) = \frac{1}{s + 3}$. Â¿Es estable BIBO? Justifica tu respuesta con la ubicaciÃ³n del polo.
         </p>
 
         <details class="group pt-2">
           <summary class="cursor-pointer select-none inline-flex items-center gap-2 text-sm font-semibold text-sky-500 hover:text-sky-400">
-            <span>Ver solución paso a paso</span>
+            <span>Ver soluciÃ³n paso a paso</span>
           </summary>
           <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            <p>El único polo está en $s = -3$, es decir, en el semiplano izquierdo ($\text{Re}(s) &lt; 0$).</p>
-            <p>Al ser un sistema <strong>causal</strong> con todos sus polos en el semiplano izquierdo, el eje imaginario pertenece a la ROC y el sistema <strong>sí es estable BIBO</strong>.</p>
+            <p>El Ãºnico polo estÃ¡ en $s = -3$, es decir, en el semiplano izquierdo ($\text{Re}(s) &lt; 0$).</p>
+            <p>Al ser un sistema <strong>causal</strong> con todos sus polos en el semiplano izquierdo, el eje imaginario pertenece a la ROC y el sistema <strong>sÃ­ es estable BIBO</strong>.</p>
           </div>
         </details>
       </section>
@@ -86,9 +86,9 @@ import Layout from '../../../layouts/Layout.astro';
 
     <aside class="space-y-6">
       <div class="p-6 rounded-2xl bg-sky-600 text-white space-y-3">
-        <h3 class="font-bold text-lg">📡 Más de Telecomunicaciones</h3>
+        <h3 class="font-bold text-lg">ðŸ“¡ MÃ¡s de Telecomunicaciones</h3>
         <p class="text-sm text-sky-50">
-          Accede al resto de asignaturas de la rama y recursos técnicos.
+          Accede al resto de asignaturas de la rama y recursos tÃ©cnicos.
         </p>
         <a href="/examenes/telecomunicaciones" class="block text-center w-full py-2.5 rounded-xl bg-white text-sky-700 font-semibold text-sm hover:bg-sky-50 transition">
           Ver Rama Teleco
