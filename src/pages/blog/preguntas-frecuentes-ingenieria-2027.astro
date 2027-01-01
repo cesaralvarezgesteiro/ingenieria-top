@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const faqs = [
+  {
+    q: '¿Qué ingeniería tiene más salidas en 2027?',
+    a: 'En 2027, las ingenierías con mayor demanda laboral siguen siendo Informática (datos, ciberseguridad e IA), Telecomunicaciones (redes, cloud y radiofrecuencia), Industrial/Energía (renovables y automatización) y Electrónica (vehículo eléctrico y sistemas embebidos).',
+  },
+  {
+    q: '¿Es mejor estudiar Ingeniería Informática o Telecomunicaciones?',
+    a: 'Elige Informática si prefieres software, bases de datos, web e inteligencia artificial. Elige Telecomunicaciones si te atraen las redes, las señales, la electrónica, la radiofrecuencia y además quieres programar con muy buena salida laboral.',
+  },
+  {
+    q: '¿Se puede aprobar una ingeniería sin buena base de matemáticas?',
+    a: 'Sí. Lo más importante en el primer curso es practicar ejercicios tipo de Cálculo I y Álgebra desde la primera semana. Usar formularios claros y comprobar pasos con exámenes resueltos compensa rápidamente una base débil de bachillerato.',
+  },
+  {
+    q: '¿Qué ordenador necesito para estudiar ingeniería en 2027?',
+    a: 'Para Informática y Teleco basta un portátil ligero con 16 GB de RAM y 512 GB de SSD. Si cursas Mecánica, Civil o Industrial y vas a usar SolidWorks o AutoCAD intensivamente, prioriza una GPU dedicada y buena ventilación.',
+  },
+  {
+    q: '¿Qué calculadora científica permiten en los exámenes de ingeniería?',
+    a: 'En la mayoría de escuelas técnicas permiten calculadoras científicas no programables y sin CAS, como la gama Casio fx-991, que resuelve matrices, sistemas lineales y números complejos.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title="Qué ingeniería estudiar en 2027: respuestas rápidas | ingenieria.top"
+  description="Respuestas directas a las preguntas más buscadas por voz en 2027 sobre qué ingeniería estudiar, salidas laborales, dificultad, portátil y calculadora."
+  type="article"
+  image="/images/blog-salidas-2026.webp"
+>
+  <article class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+    <div class="max-w-3xl mx-auto space-y-8">
+      <nav class="text-xs font-mono text-slate-500 flex items-center gap-2">
+        <a href="/" class="hover:text-indigo-500">Inicio</a> /
+        <a href="/blog" class="hover:text-indigo-500">Blog</a> /
+        <span class="text-indigo-500">Preguntas 2027</span>
+      </nav>
+
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="text-xs font-mono text-indigo-500">GUÍA 2027 · RESPUESTAS RÁPIDAS</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+          Qué ingeniería estudiar en 2027: respuestas rápidas a las dudas más buscadas
+        </h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">
+          Contestaciones directas y al grano para las preguntas más habituales antes de elegir carrera o empezar primero.
+        </p>
+        <img src="/images/blog-salidas-2026.webp" alt="Qué ingeniería estudiar en 2027" class="mt-5 w-full h-56 object-cover rounded-2xl border border-slate-200 dark:border-slate-800" />
+      </header>
+
+      <div class="space-y-6">
+        {faqs.map((item) => (
+          <section class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">{item.q}</h2>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">{item.a}</p>
+          </section>
+        ))}
+      </div>
+
+      <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-sm">
+        Compara todas las ramas en el <a href="/carreras" class="text-indigo-500 underline font-semibold">directorio de 12 ingenierías</a> o explora los recursos por <a href="/universidades" class="text-indigo-500 underline font-semibold">universidad (15 escuelas)</a>.
+      </div>
+    </div>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Layout>
